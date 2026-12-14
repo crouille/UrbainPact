@@ -8,7 +8,7 @@
         {% for probleme in problemes %}
             <div>
                 <h2>{{ probleme.titre }}</h2>
-                <p>Id : {{ probleme.id }}</p>
+                <p>Id : {{ probleme.idprobleme }}</p>
                 <p>Description : {{ probleme.description }}</p>
                 <p>Catégories :
                     {% for categorie in probleme.categories %}
@@ -28,9 +28,20 @@
                     {% endif %}
                 </p>
                 <p>Date : {{ probleme.dateHeure|date('d/m/Y à H:i') }}</p>
-                <p>Upvotes : {{ probleme.upvote }} | Downvotes : {{ probleme.downvote }}</p>
+                <p>Upvotes :
+                {% if probleme.upvote is defined %} 
+                    {{ probleme.upvote }}
+                {% else %}
+                    0
+                {% endif %}
+                | Downvotes :
+                {% if probleme.downvote is defined %}
+                    {{ probleme.downvote }}
+                {% else %}
+                    0
+                {% endif %}</p>
                 <p>État : {{ probleme.etat }}</p>
-                <p>Chemins photos :</p>
+                <p>Chemins médias :</p>
                 <ul>
                     {% for media in probleme.medias %}
                         {% if media.type %}

@@ -44,12 +44,14 @@ class ProblemeDAO
         C.idcategorie as categorie_id, C.libelle as categorie_libelle,
         M.idmedia as media_id, M.url as media_url, M.type as media_type
         FROM " . $prefixe . "probleme P
-        INNER JOIN " . $prefixe . "voter V ON P.idprobleme = V.idprobleme
+        LEFT JOIN " . $prefixe . "voter V ON P.idprobleme = V.idprobleme
         INNER JOIN " . $prefixe . "rattacher R ON P.idprobleme = R.idprobleme
-        INNER JOIN " . $prefixe . "categorie C ON R.idCategorie = C.idcategorie
+        INNER JOIN " . $prefixe . "categorie C ON R.idcategorie = C.idcategorie
         LEFT JOIN " . $prefixe . "media M ON P.idprobleme = M.idprobleme
+        GROUP BY P.idprobleme, P.titre, P.description, P.dateHeure, P.type, P.etat,
+        C.idcategorie, C.libelle,
+        M.idmedia, M.url, M.type
         ORDER BY P.dateHeure DESC, upvotes DESC, P.idprobleme";
-
         $pdoStatement = $this->getPdo()->prepare($sql);
         $pdoStatement->execute();
         $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
@@ -69,7 +71,7 @@ class ProblemeDAO
         $categories = [];
         $medias = [];
 
-        foreach ($tab as $tabAssoc) {
+        foreach($tab as $tabAssoc) {
             if (isset($tabAssoc['categorie_id'])) {
                 $categories[$tabAssoc['categorie_id']] = new Categorie($tabAssoc['categorie_id'], $tabAssoc['categorie_libelle']);
             }
@@ -92,9 +94,9 @@ class ProblemeDAO
     {
         $probleme = [];
         $problemes = [];
-        foreach ($tabs as $key => $tab) {
+        foreach($tabs as $key=>$tab) {
             $probleme[] = $tab;
-            if (!isset($tabs[$key + 1]) || $tab['id'] != $tabs[$key + 1]['id']) {
+            if (!isset($tabs[$key + 1]) || $tab['idprobleme'] != $tabs[$key + 1]['idprobleme']) {
                 $problemes[] = $this->hydrate($probleme);
                 $probleme = [];
             }
