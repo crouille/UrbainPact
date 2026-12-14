@@ -42,15 +42,21 @@ class ProblemeDAO
         COUNT(CASE WHEN V.type = 1 THEN 1 END) as upvotes,
         COUNT(CASE WHEN V.type = 0 THEN 1 END) as downvotes, 
         C.idcategorie as categorie_id, C.libelle as categorie_libelle,
-        M.idmedia as media_id, M.url as media_url, M.type as media_type
+        M.idmedia as media_id, M.url as media_url, M.type as media_type,
+        CR.idcoordonnees as coordonnees_id, CR.latitude as coordonnees_latitude, CR.longitude as coordonnees_longitude,
+        A.idadresse as adresse_id, A.numerorue as adresse_numerorue, A.libellerue as adresse_libellerue, A.complementadresse as adresse_complement, A.codepostal as adresse_codepostal, A.ville as adresse_ville
         FROM " . $prefixe . "probleme P
         LEFT JOIN " . $prefixe . "voter V ON P.idprobleme = V.idprobleme
         INNER JOIN " . $prefixe . "rattacher R ON P.idprobleme = R.idprobleme
         INNER JOIN " . $prefixe . "categorie C ON R.idcategorie = C.idcategorie
         LEFT JOIN " . $prefixe . "media M ON P.idprobleme = M.idprobleme
+        INNER JOIN " . $prefixe . "coordonnees CR ON CR.idcoordonnees = P.idcoordonnees
+        LEFT JOIN " . $prefixe . "adresse A ON A.idadresse = CR.idadresse
         GROUP BY P.idprobleme, P.titre, P.description, P.dateHeure, P.type, P.etat,
         C.idcategorie, C.libelle,
-        M.idmedia, M.url, M.type
+        M.idmedia, M.url, M.type,
+        CR.idcoordonnees, CR.latitude, CR.longitude,
+        A.idadresse, A.numerorue, A.libellerue, A.complementadresse, A.codepostal, A.ville
         ORDER BY P.dateHeure DESC, upvotes DESC, P.idprobleme";
         $pdoStatement = $this->getPdo()->prepare($sql);
         $pdoStatement->execute();
@@ -67,6 +73,17 @@ class ProblemeDAO
                 new DateTime($tab[0]['dateHeure']), $tab[0]['type'], $tab[0]['etat'],
                 $tab[0]['upvotes'], $tab[0]['downvotes']
         );
+
+        if(isset($tab[0]['coordonnees_id'])){
+            $coordonnees = new Coordonnees($tab[0]['coordonnees_id'], $tab[0]['coordonnees_latitude'], $tab[0]['coordonnees_longitude']);
+            $probleme->setCoordonnees($coordonnees);
+        }
+
+        if(isset($tab[0]['adresse_id'])){
+            $adresse = new Adresse($tab[0]['adresse_id'], $tab[0]['adresse_numerorue'], $tab[0]['adresse_libellerue'], 
+                                $tab[0]['adresse_complement'], $tab[0]['adresse_codepostal'], $tab[0]['adresse_ville']);
+            $probleme->setAdresse($adresse);
+        }
 
         $categories = [];
         $medias = [];

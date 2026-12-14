@@ -12,10 +12,12 @@ class Probleme
     private ?array $medias;
     private ?int $upvote;
     private ?int $downvote;
+    private ?Coordonnees $coordonnees;
+    private ?Adresse $adresse;
     // private ?Utilisateur $createur;
     // private ?Equipe $equipeAssignee;
 
-    public function __construct(?int $i = null, ?string $t = null, ?string $de = null, ?DateTime $dh = null, ?bool $ty = null, ?string $et = null, ?int $u = null, ?int $dv = null, ?array $ca = null, ?array $m = null /*?Utilisateur $cr=null, ?Equipe $e=null*/)
+    public function __construct(?int $i = null, ?string $t = null, ?string $de = null, ?DateTime $dh = null, ?bool $ty = null, ?string $et = null, ?int $u = null, ?int $dv = null, ?Coordonnees $cr = null, ?Adresse $a = null, ?array $ca = null, ?array $m = null /*?Utilisateur $cr=null, ?Equipe $e=null*/)
     {
         $this->setIdprobleme($i);
         $this->setTitre($t);
@@ -27,6 +29,8 @@ class Probleme
         $this->setMedias($m);
         $this->setUpvote($u);
         $this->setDownvote($dv);
+        $this->setCoordonnees($cr);
+        $this->setAdresse($a);
         // $this->setCreateur($cr);
         // $this->setEquipeAssignee($e);        
     }
@@ -129,6 +133,26 @@ class Probleme
         $this->downvote = $downvote;
     }
 
+    public function getCoordonnees(): ?Coordonnees
+    {
+        return $this->coordonnees;
+    }
+
+    public function setCoordonnees(?Coordonnees $coordonnees): void
+    {
+        $this->coordonnees = $coordonnees;
+    }
+
+    public function getAdresse(): ?Adresse
+    {
+        return $this->adresse;
+    }
+
+    public function setAdresse(?Adresse $adresse): void
+    {
+        $this->adresse = $adresse;
+    }
+
     /*public function getCreateur() : ?Utilisateur
     {
         return $this->createur;
@@ -150,4 +174,6 @@ class Probleme
     }*/
 
 
+
+    
 }

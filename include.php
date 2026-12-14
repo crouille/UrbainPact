@@ -12,6 +12,8 @@ require_once "controllers/controller_probleme.class.php";
 
 // Modèles
 require_once "modeles/bd.class.php";
+require_once "modeles/coordonnees.class.php";
+require_once "modeles/adresse.class.php";
 require_once "modeles/categorie.class.php";
 require_once "modeles/media.class.php";
 require_once "modeles/probleme.class.php";
