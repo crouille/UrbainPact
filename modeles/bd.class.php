@@ -13,7 +13,8 @@ class Bd
             $this->pdo = new PDO('mysql:host=' . $db['host'] . ';dbname=' . $db['name'] . ';charset=utf8mb4', $db['user'], $db['pass']);
             $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
-            die("Connexion à la BD échouée : " . $e->getMessage());
+            error_log($e);
+            die("Erreur : base de données indisponible.");
         }
     }
 
