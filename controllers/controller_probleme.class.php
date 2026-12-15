@@ -41,7 +41,15 @@ class ControllerProbleme extends Controller
         ));
     }
     
-    // affiche l'accueil et récupère les signalements de la ville et le nombre d'idée
+    /**
+     * @brief Affiche la page d'accueil du site.
+     *
+     * @details Récupère les problèmes depuis la base de données, calcule le nombre
+     * de signalements, de problèmes résolus et d'idées, puis affiche le template
+     * Twig 'accueil.html.twig'.
+     *
+     * @throws \Exception Si une erreur survient lors du chargement du template Twig.
+     */
     public function accueil()
     {
         $manager = new ProblemeDAO($this->getPdo());
@@ -51,7 +59,7 @@ class ControllerProbleme extends Controller
         $nbSignalements = 0;
         $nbResolus = 0;
         $nbIdees = 0;
-
+        
         foreach ($problemes as $probleme) {
             if ($probleme->getType()) {
                 $nbSignalements++;

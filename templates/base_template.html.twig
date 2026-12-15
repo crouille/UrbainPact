@@ -3,20 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="JS/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+    <link rel="stylesheet" type="text/css" href="CSS/styles.css">
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
     {% block css %} {% endblock %}
     <title>{% block title %}{{ config.website.title }}{% endblock %}</title>
 </head>
 <body>
-<header>
-    <nav>
-        <a href="index.php?controleur=probleme&methode=lister">Problèmes</a>
+<header class="entete d-flex flex-wrap align-items-center gap-2 gap-md-3 px-3 py-2" id="entete">
+    <a href="index.php" class="d-flex align-items-center gap-2 text-decoration-none">
+        <span class="logo-marque d-flex align-items-center justify-content-center">
+            <span class="material-symbols-rounded icone-pleine" aria-hidden="true">location_on</span>
+        </span>
+        <span class="logo-texte titre-m3">{{ config.website.title }}</span>
+    </a>
+    <nav aria-label="Navigation principale" class="entete-nav d-flex gap-1">
+        <a href="index.php?controleur=probleme&amp;methode=lister" class="nav-pill-m3{% if menu == 'problemes' %} active{% endif %}"{% if menu == 'problemes' %} aria-current="page"{% endif %}>
+            <span class="material-symbols-rounded" aria-hidden="true">campaign</span>Signalements
+        </a>
+        <a href="index.php?controleur=probleme&amp;methode=lister" class="nav-pill-m3{% if menu == 'idees' %} active{% endif %}"{% if menu == 'idees' %} aria-current="page"{% endif %}>
+            <span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>Boîte à idées
+        </a>
     </nav>
+    <div class="flex-grow-1"></div>
+    {% block header_search %}{% endblock %}
+    <button type="button" class="btn-icone-m3" data-bouton-theme aria-label="Passer au thème sombre">
+        <span class="material-symbols-rounded" aria-hidden="true">dark_mode</span>
+    </button>
+    <a href="#" class="btn-tonal-tertiaire" aria-label="Connexion">
+        <span class="material-symbols-rounded d-sm-none" aria-hidden="true">person</span>
+        <span class="d-none d-sm-inline">Connexion</span>
+    </a>
 </header>
 
 {% block content %} {% endblock %}
 
-<footer>
-    <p>{{ config.website.title }}</p>
+<footer class="m3-footer">
+    {% set footer_exemple = {
+        lien_mentions_legales: '#',
+        lien_confidentialite: '#',
+        lien_cookies: '#',
+        lien_accessibilite: '#'
+    } %}
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-12 col-lg-5">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="logo-marque d-flex align-items-center justify-content-center">
+                        <span class="material-symbols-rounded icone-pleine" aria-hidden="true">location_on</span>
+                    </span>
+                    <span class="logo-texte titre-m3">{{ config.website.title }}</span>
+                </div>
+                <h2 class="m3-footer-title h5">Signalez, Proposez, Améliorez</h2>
+                <p class="mb-0">Un lien direct entre les citoyens et la mairie pour améliorer le quotidien de votre ville.</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h2 class="m3-footer-title h6 mb-3">Navigation</h2>
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                    <li><a class="m3-footer-link" href="index.php">Accueil</a></li>
+                    <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Signalements</a></li>
+                    <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Boîte à idées</a></li>
+                    <li><a class="m3-footer-link" href="#">Connexion</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-4">
+                <h2 class="m3-footer-title h6 mb-3">Informations légales</h2>
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                    <li><a class="m3-footer-link" href="{{ footer_exemple.lien_mentions_legales }}">Mentions légales</a></li>
+                    <li><a class="m3-footer-link" href="{{ footer_exemple.lien_confidentialite }}">Politique de confidentialité</a></li>
+                    <li><a class="m3-footer-link" href="{{ footer_exemple.lien_cookies }}">Gestion des cookies</a></li>
+                    <li><a class="m3-footer-link" href="{{ footer_exemple.lien_accessibilite }}">Accessibilité</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-top pt-4 mt-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+            <span>© {{ "now"|date("Y") }} {{ config.website.title }} — Tous droits réservés.</span>
+            <span>Propulsé par UrbainPact</span>
+        </div>
+    </div>
 </footer>
 
 {% block script %} {% endblock %}
