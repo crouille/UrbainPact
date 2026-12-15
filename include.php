@@ -4,7 +4,15 @@ require_once "vendor/autoload.php";
 require_once "config/config.class.php";
 date_default_timezone_set(Config::get('localization')['timezone']);
 
-// Démarrer la session
+// Cookie de session illisible en JavaScript (HttpOnly), non envoyé par les formulaires d'autres sites (SameSite)
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure' => !empty($_SERVER['HTTPS']),
+]);
+
+// Refuser un identifiant de session inventé par un attaquant
+ini_set('session.use_strict_mode', '1');
 session_start();
 
 require_once "config/twig.php";
