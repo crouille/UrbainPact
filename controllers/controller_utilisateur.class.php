@@ -138,6 +138,11 @@ class ControllerUtilisateur extends Controller
         $validator = new Validator($this->reglesInscription());
         $erreurs = $validator->valider($saisie + ['mot_de_passe' => $motDePasse]) ? [] : $validator->getMessagesErreurs();
 
+        // bcrypt ignore tout ce qui dépasse 72 octets : on compte des octets (strlen), pas des caractères
+        if (strlen($motDePasse) > 72) {
+            $erreurs[] = 'Le mot de passe est trop long (72 caractères sans accent au maximum, moins avec des accents ou des symboles).';
+        }
+
         if ($motDePasse !== $confirmation) {
             $erreurs[] = 'Les deux mots de passe ne sont pas identiques.';
         }
@@ -197,8 +202,8 @@ class ControllerUtilisateur extends Controller
             'complementAdresse' => ['libelle' => "Complément d'adresse", 'obligatoire' => false, 'longueur_max' => 100],
             'codePostal' => ['libelle' => 'Code postal', 'obligatoire' => true, 'format' => '/^\d{5}$/'],
             'ville' => ['libelle' => 'Ville', 'obligatoire' => true, 'longueur_max' => 100, 'format' => $formatNomPropre],
-            'mot_de_passe' => ['libelle' => 'Mot de passe', 'obligatoire' => true, 'longueur_max' => 72,
-                'format' => '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/D'],
+            'mot_de_passe' => ['libelle' => 'Mot de passe', 'obligatoire' => true,
+                'format' => '/^(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)(?=.*[^\p{L}\p{N}])[^\p{Cc}]{12,}$/uD'],
         ];
     }
 }

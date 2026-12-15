@@ -67,11 +67,10 @@
                 <br>
                 <label for="mot_de_passe">Mot de passe :</label>
                 <input type="password" name="mot_de_passe" id="mot_de_passe" required minlength="12" maxlength="72"
-                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{12,72}"
+                       pattern="(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)(?=.*[^\p{L}\p{N}])[^\p{Cc}]{12,72}"
                        aria-describedby="aide-mot-de-passe" autocomplete="new-password">
                 <p id="aide-mot-de-passe">
-                    De 12 à 72 caractères, avec au moins une majuscule, une minuscule, un chiffre
-                    et un caractère spécial parmi @ $ ! % * ? &amp;. Lettres sans accent uniquement.
+                    De 12 à 72 caractères, avec une majuscule, une minuscule, un chiffre et un caractère spécial.
                 </p>
                 <label for="confirmation">Confirmer le mot de passe :</label>
                 <input type="password" name="confirmation" id="confirmation" required autocomplete="new-password">
