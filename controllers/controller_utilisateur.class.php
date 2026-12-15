@@ -52,8 +52,8 @@ class ControllerUtilisateur extends Controller
     public function traiterConnexion(): void
     {
         $post = $this->getPost() ?? []; // si _POST est vide ça affecte un tableau vide
-        $email = trim($post['email'] ?? ''); // si email est vide ça affecte une chaîne vide
-        $motDePasse = $post['mot_de_passe'] ?? ''; // si mot_de_passe est vide ça affecte une chaîne vide
+        $email = is_string($post['email'] ?? null) ? trim($post['email']) : '';
+        $motDePasse = is_string($post['mot_de_passe'] ?? null) ? $post['mot_de_passe'] : '';
 
         // valider l'email côté serveur
         if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $motDePasse === '') {
