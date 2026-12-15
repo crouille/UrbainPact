@@ -2,25 +2,25 @@
 
 class Coordonnees
 {
-    private ?int $idcoordonnees;
+    private ?int $idCoordonnees;
     private ?float $latitude;
     private ?float $longitude;
 
     public function __construct(?int $id = null, ?float $la = null, ?float $lo = null)
     {
-        $this->setIdcoordonnees($id);
+        $this->setIdCoordonnees($id);
         $this->setLatitude($la);
         $this->setLongitude($lo);
     }
 
-    public function getIdcoordonnees(): ?int
+    public function getIdCoordonnees(): ?int
     {
-        return $this->idcoordonnees;
+        return $this->idCoordonnees;
     }
 
-    public function setIdcoordonnees(?int $idcoordonnees): void
+    public function setIdCoordonnees(?int $idCoordonnees): void
     {
-        $this->idcoordonnees = $idcoordonnees;
+        $this->idCoordonnees = $idCoordonnees;
     }
 
     public function getLatitude(): ?float

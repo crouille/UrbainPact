@@ -2,7 +2,7 @@
 
 class Probleme
 {
-    private ?int $idprobleme;
+    private ?int $idProbleme;
     private ?string $titre;
     private ?string $description;
     private ?DateTime $dateHeure;
@@ -19,7 +19,7 @@ class Probleme
 
     public function __construct(?int $i = null, ?string $t = null, ?string $de = null, ?DateTime $dh = null, ?bool $ty = null, ?string $et = null, ?int $u = null, ?int $dv = null, ?Coordonnees $cr = null, ?Adresse $a = null, ?array $ca = null, ?array $m = null /*?Utilisateur $cr=null, ?Equipe $e=null*/)
     {
-        $this->setIdprobleme($i);
+        $this->setIdProbleme($i);
         $this->setTitre($t);
         $this->setDescription($de);
         $this->setDateHeure($dh);
@@ -35,14 +35,14 @@ class Probleme
         // $this->setEquipeAssignee($e);        
     }
 
-    public function getIdprobleme(): ?int
+    public function getIdProbleme(): ?int
     {
-        return $this->idprobleme;
+        return $this->idProbleme;
     }
 
-    public function setIdprobleme(?int $idprobleme): void
+    public function setIdProbleme(?int $idProbleme): void
     {
-        $this->idprobleme = $idprobleme;
+        $this->idProbleme = $idProbleme;
     }
 
     public function getTitre(): ?string
