@@ -38,7 +38,7 @@ class ControllerUtilisateur extends Controller
 
         if ($utilisateur !== null && password_verify($motDePasse, $utilisateur->getMotDePasse())) {
             $_SESSION['utilisateur'] =  [$utilisateur->getId(), $utilisateur->getNom(), $utilisateur->getPrenom(), $utilisateur->getRole()];
-            header('Location: index.php?controleur=signalement&methode=lister');
+            header('Location: index.php?controleur=probleme&methode=lister');
             exit;
         }
         else {
