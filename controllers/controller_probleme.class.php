@@ -40,4 +40,16 @@ class ControllerProbleme extends Controller
             'problemes' => $problemes
         ));
     }
+    
+    // fonction de test pour afficher la page 
+    public function accueil()
+    {
+        $manager = new ProblemeDAO($this->getPdo());
+        $problemes = $manager->findAllWithDetail();
+
+        $template = $this->getTwig()->load('accueil.html.twig');
+        echo $template->render(array(
+            'problemes' => $problemes
+        ));
+    }
 }

@@ -1,0 +1,90 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Accueil - {{ config.website.title }}{% endblock %}
+
+{% block content %}
+    <main>
+                {# 1. Hero : nom, slogan, texte, boutons, photos #}
+        <section>
+            <h1>{{ config.website.title }}</h1>
+            <p>Signalez, Proposez, Améliorez</p>
+            <p>Signalez en quelques secondes les problèmes de votre ville et suivez leur traitement par la mairie.</p>
+            <a href="index.php?controleur=probleme&methode=lister">Accéder aux signalements</a>
+            <a href="index.php?controleur=probleme&methode=lister">Proposer une idée</a>
+            <img src="images/accueil-cathedrale.jpg" alt="Cathédrale Sainte-Marie de Bayonne">
+            <img src="images/accueil-quais.jpg" alt="Quais de la Nive à Bayonne">
+        </section>
+                {# 2. Carte explicative #}
+        <section>
+            <h2>Un lampadaire en panne, un banc cassé, un trottoir abîmé ?</h2>
+            <p>
+                {{ config.website.title }} relie les citoyens et les services de la mairie.
+                Localisez le problème sur la carte, ajoutez une photo et une description :
+                la mairie le trie, le priorise et vous tient informé.
+            </p>
+        </section>
+                {# 3. Comment ça marche : 4 étapes #}
+        <section>
+            <h2>Comment ça marche</h2>
+            <article>
+                <h3>Signalez</h3>
+                <p>Localisez le problème sur la carte, ajoutez une photo et une description.</p>
+            </article>
+            <article>
+                <h3>Votez</h3>
+                <p>Soutenez les signalements qui vous concernent pour les faire monter dans la file.</p>
+            </article>
+            <article>
+                <h3>Suivez</h3>
+                <p>Suivez chaque étape du traitement, en temps réel.</p>
+                <ul>
+                    <li>Ouvert</li>
+                    <li>En cours</li>
+                    <li>Terminé</li>
+                </ul>
+            </article>
+            <article>
+                <h3>Proposez</h3>
+                <p>Une amélioration pour votre quartier ? Déposez votre idée, la mairie l'étudie.</p>
+            </article>
+        </section>
+    
+                {# 4. Votre ville en chiffres : valeurs envoyées par le contrôleur #}
+        <section>
+            <h2>Votre ville en chiffres</h2>
+            <article>
+                <p>{{ nbSignalements }}</p>
+                <p>signalements reçus</p>
+            </article>
+            <article>
+                <p>{{ nbResolus }}</p>
+                <p>problèmes résolus</p>
+            </article>
+            <article>
+                <p>{{ nbIdees }}</p>
+                <p>idées proposées</p>
+            </article>
+        </section>
+        
+                {# 5. Les signalements près de vous : 3 derniers problèmes #}
+        <section>
+            <h2>Les signalements près de vous</h2>
+            {# Carte OpenStreetMap, à réactiver quand la partie carte sera faite :
+            <div id="carte"></div>
+            #}
+            {% for probleme in problemes|slice(0, 3) %}
+                <article>
+                    <h3>{{ probleme.titre }}</h3>
+                    <p>{{ probleme.etat }}</p>
+                </article>
+            {% else %}
+                <p>Aucun signalement pour le moment.</p>
+            {% endfor %}
+        </section>
+                {# 6. Bandeau final #}
+        <section>
+            <h2>Un problème dans votre rue ?</h2>
+            <a href="index.php?controleur=probleme&methode=lister">Accéder aux signalements</a>
+        </section>
+    </main>
+{% endblock %}
