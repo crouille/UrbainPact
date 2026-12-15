@@ -40,13 +40,13 @@ class ControllerProbleme extends Controller
             'problemes' => $problemes
         ));
     }
-    
+
     // affiche l'accueil et récupère les signalements de la ville et le nombre d'idée
     public function accueil()
     {
         $manager = new ProblemeDAO($this->getPdo());
         $problemes = $manager->findAllWithDetail();
-        
+
         // les 3 variables envoyés a la page d'accueil
         $nbSignalements = 0;
         $nbResolus = 0;
@@ -59,7 +59,7 @@ class ControllerProbleme extends Controller
                 $nbIdees++;
             }
 
-            if ($probleme->getEtat() == 'Terminé') {
+            if ($probleme->getEtat() == 'résolu') {
                 $nbResolus++;
             }
         }
@@ -72,5 +72,5 @@ class ControllerProbleme extends Controller
             'nbIdees' => $nbIdees,
             'menu' => 'accueil'
         ));
-    } 
+    }
 }

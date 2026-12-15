@@ -4,7 +4,7 @@
 
 {% block content %}
     <main>
-                {# 1. Hero : nom, slogan, texte, boutons, photos #}
+        {# 1. Hero : nom, slogan, texte, boutons, photos #}
         <section>
             <h1>{{ config.website.title }}</h1>
             <p>Signalez, Proposez, Améliorez</p>
@@ -14,7 +14,7 @@
             <img src="images/accueil-cathedrale.jpg" alt="Cathédrale Sainte-Marie de Bayonne">
             <img src="images/accueil-quais.jpg" alt="Quais de la Nive à Bayonne">
         </section>
-                {# 2. Carte explicative #}
+        {# 2. Carte explicative #}
         <section>
             <h2>Un lampadaire en panne, un banc cassé, un trottoir abîmé ?</h2>
             <p>
@@ -23,7 +23,7 @@
                 la mairie le trie, le priorise et vous tient informé.
             </p>
         </section>
-                {# 3. Comment ça marche : 4 étapes #}
+        {# 3. Comment ça marche : 4 étapes #}
         <section>
             <h2>Comment ça marche</h2>
             <article>
@@ -38,9 +38,9 @@
                 <h3>Suivez</h3>
                 <p>Suivez chaque étape du traitement, en temps réel.</p>
                 <ul>
-                    <li>Ouvert</li>
+                    <li>Signalé</li>
                     <li>En cours</li>
-                    <li>Terminé</li>
+                    <li>Résolu</li>
                 </ul>
             </article>
             <article>
@@ -49,7 +49,7 @@
             </article>
         </section>
     
-                {# 4. Votre ville en chiffres : valeurs envoyées par le contrôleur #}
+        {# 4. Votre ville en chiffres : valeurs envoyées par le contrôleur #}
         <section>
             <h2>Votre ville en chiffres</h2>
             <article>
@@ -66,7 +66,7 @@
             </article>
         </section>
         
-                {# 5. Les signalements près de vous : 3 derniers problèmes #}
+        {# 5. Les signalements près de vous : 3 derniers problèmes #}
         <section>
             <h2>Les signalements près de vous</h2>
             {# Carte OpenStreetMap, à réactiver quand la partie carte sera faite :
@@ -81,7 +81,7 @@
                 <p>Aucun signalement pour le moment.</p>
             {% endfor %}
         </section>
-                {# 6. Bandeau final #}
+        {# 6. Bandeau final #}
         <section>
             <h2>Un problème dans votre rue ?</h2>
             <a href="index.php?controleur=probleme&methode=lister">Accéder aux signalements</a>
