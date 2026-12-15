@@ -26,6 +26,3 @@ require_once "modeles/probleme.class.php";
 require_once "modeles/probleme.dao.php";
 require_once "modeles/utilisateur.class.php";
 require_once "modeles/utilisateur.dao.php";
-
-// Démarrer la session
-session_start();
