@@ -2,23 +2,23 @@
 
 class Categorie
 {
-    private ?int $idcategorie;
+    private ?int $idCategorie;
     private ?string $libelle;
 
     public function __construct(?int $id = null, ?string $l = null)
     {
-        $this->setIdcategorie($id);
+        $this->setIdCategorie($id);
         $this->setLibelle($l);
     }
 
-    public function getIdcategorie(): ?int
+    public function getIdCategorie(): ?int
     {
-        return $this->idcategorie;
+        return $this->idCategorie;
     }
 
-    public function setIdcategorie(?int $idcategorie): void
+    public function setIdCategorie(?int $idCategorie): void
     {
-        $this->idcategorie = $idcategorie;
+        $this->idCategorie = $idCategorie;
     }
 
     public function getLibelle(): ?string

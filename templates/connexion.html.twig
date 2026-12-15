@@ -1,0 +1,26 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Connexion - {{ config.website.title }}{% endblock %}
+
+{% block content %}
+    <main>
+        {% if erreur %}
+            <p role="alert">{{ erreur }}</p>
+        {% endif %}
+
+        {% if inscriptionReussie %}
+            <p role="status">Votre compte a été créé. Vous pouvez vous connecter.</p>
+        {% endif %}
+
+        <form action="index.php?controleur=utilisateur&methode=traiterConnexion" method="post">
+            <label for="email">Votre adresse e-mail :</label>
+            <input type="email" name="email" id="email" value="{{ email }}" required>
+            <br>
+            <label for="mot_de_passe">Votre mot de passe :</label>
+            <input type="password" name="mot_de_passe" id="mot_de_passe" required>
+            <br>
+            <input type="submit" value="Connexion">
+        </form>
+        <p>Pas encore de compte ? <a href="index.php?controleur=utilisateur&methode=afficherInscription">Créer un compte</a></p>
+    </main>
+{% endblock %}

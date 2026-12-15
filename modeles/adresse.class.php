@@ -2,71 +2,71 @@
 
 class Adresse 
 {
-    private ?int $idadresse;
-    private ?int $numerorue;
-    private ?string $libellerue;
-    private ?string $complementadresse;
-    private ?int $codepostal;
+    private ?int $idAdresse;
+    private ?int $numeroRue;
+    private ?string $libelleRue;
+    private ?string $complementAdresse;
+    private ?string $codePostal;
     private ?string $ville;
 
-    public function __construct(?int $id = null, ?int $n = null, ?string $l = null, ?string $c = null, ?int $cd = null, ?string $v = null)
+    public function __construct(?int $id = null, ?int $n = null, ?string $l = null, ?string $c = null, ?string $cd = null, ?string $v = null)
     {
-        $this->setIdadresse($id);
-        $this->setNumerorue($n);
-        $this->setLibellerue($l);
-        $this->setComplementadresse($c);
-        $this->setCodepostal($cd);
+        $this->setIdAdresse($id);
+        $this->setNumeroRue($n);
+        $this->setLibelleRue($l);
+        $this->setComplementAdresse($c);
+        $this->setCodePostal($cd);
         $this->setVille($v);                
     }
 
-    public function getIdadresse(): ?int
+    public function getIdAdresse(): ?int
     {
-        return $this->idadresse;
+        return $this->idAdresse;
     }
 
-    public function setIdadresse(?int $idadresse): void
+    public function setIdAdresse(?int $idAdresse): void
     {
-        $this->idadresse = $idadresse;
+        $this->idAdresse = $idAdresse;
     }
 
-    public function getNumerorue(): ?int
+    public function getNumeroRue(): ?int
     {
-        return $this->numerorue;
+        return $this->numeroRue;
     }
 
-    public function setNumerorue(?int $numerorue): void
+    public function setNumeroRue(?int $numeroRue): void
     {
-        $this->numerorue = $numerorue;
+        $this->numeroRue = $numeroRue;
     }
 
-    public function getLibellerue(): ?string
+    public function getLibelleRue(): ?string
     {
-        return $this->libellerue;
+        return $this->libelleRue;
     }
 
-    public function setLibellerue(?string $libellerue): void
+    public function setLibelleRue(?string $libelleRue): void
     {
-        $this->libellerue = $libellerue;       
+        $this->libelleRue = $libelleRue;       
     }
 
-    public function getComplementadresse(): ?string
+    public function getComplementAdresse(): ?string
     {
-        return $this->complementadresse;
+        return $this->complementAdresse;
     }
 
-    public function setComplementadresse(?string $complementadresse): void
+    public function setComplementAdresse(?string $complementAdresse): void
     {
-        $this->complementadresse = $complementadresse;       
+        $this->complementAdresse = $complementAdresse;       
     }
 
-    public function getCodepostal(): ?int
+    public function getCodePostal(): ?string
     {
-        return $this->codepostal;
+        return $this->codePostal;
     }
 
-    public function setCodepostal(?int $codepostal): void
+    public function setCodePostal(?string $codePostal): void
     {
-        $this->codepostal = $codepostal;        
+        $this->codePostal = $codePostal;        
     }
 
     public function getVille(): ?string

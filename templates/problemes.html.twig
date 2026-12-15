@@ -8,7 +8,7 @@
         {% for probleme in problemes %}
             <div>
                 <h2>{{ probleme.titre }}</h2>
-                <p>Id : {{ probleme.idprobleme }}</p>
+                <p>Id : {{ probleme.idProbleme }}</p>
                 <p>Description : {{ probleme.description }}</p>
                 <p>Catégories :
                     {% for categorie in probleme.categories %}
@@ -34,14 +34,14 @@
                 Latitude : {{ probleme.coordonnees.latitude }} <br>
                 Longitude : {{ probleme.coordonnees.longitude }}
                 </p>
-                {% if probleme.adresse.idadresse is defined %}
+                {% if probleme.adresse.idAdresse is defined %}
                     <p>Adresse : <br>
-                    Numéro de rue : {{ probleme.adresse.numerorue }} <br>
-                    Nom de la rue : {{ probleme.adresse.libellerue }} <br>
-                    {% if probleme.adresse.complementadresse is defined %}
-                        Complément d'adresse : {{ probleme.adresse.complementadresse }}<br>
+                    Numéro de rue : {{ probleme.adresse.numeroRue }} <br>
+                    Nom de la rue : {{ probleme.adresse.libelleRue }} <br>
+                    {% if probleme.adresse.complementAdresse is defined %}
+                        Complément d'adresse : {{ probleme.adresse.complementAdresse }}<br>
                     {% endif %}
-                    Code postal : {{ probleme.adresse.codepostal }}<br>
+                    Code postal : {{ probleme.adresse.codePostal }}<br>
                     Ville : {{ probleme.adresse.ville }}
                 {% endif %}
                 </p>

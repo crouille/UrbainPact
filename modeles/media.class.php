@@ -2,25 +2,25 @@
 
 class Media
 {
-    private ?int $idmedia;
+    private ?int $idMedia;
     private ?string $url;
     private ?bool $type;
 
     public function __construct(?int $id = null, ?string $u = null, ?bool $t = null)
     {
-        $this->setIdmedia($id);
+        $this->setIdMedia($id);
         $this->setUrl($u);
         $this->setType($t);
     }
 
-    public function getIdmedia(): ?int
+    public function getIdMedia(): ?int
     {
-        return $this->idmedia;
+        return $this->idMedia;
     }
 
-    public function setIdmedia(?int $idmedia): void
+    public function setIdMedia(?int $idMedia): void
     {
-        $this->idmedia = $idmedia;
+        $this->idMedia = $idMedia;
     }
 
     public function getUrl(): ?string

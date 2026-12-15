@@ -30,10 +30,16 @@
     </nav>
     <div class="flex-grow-1"></div>
     {% block header_search %}{% endblock %}
-    <a href="#" class="btn-tonal-tertiaire" aria-label="Connexion">
-        <span class="material-symbols-rounded d-sm-none" aria-hidden="true">person</span>
-        <span class="d-none d-sm-inline">Connexion</span>
-    </a>
+    {% if utilisateurConnecte %}
+        <span class="small fw-semibold">{{ utilisateurConnecte.prenom }} {{ utilisateurConnecte.nom }}</span>
+        <a href="index.php?controleur=utilisateur&amp;methode=deconnecter" class="btn-tonal-tertiaire">Se déconnecter</a>
+    {% else %}
+        <a href="index.php?controleur=utilisateur&amp;methode=afficherInscription" class="nav-pill-m3">Créer un compte</a>
+        <a href="index.php?controleur=utilisateur&amp;methode=afficherConnexion" class="btn-tonal-tertiaire" aria-label="Connexion">
+            <span class="material-symbols-rounded d-sm-none" aria-hidden="true">person</span>
+            <span class="d-none d-sm-inline">Connexion</span>
+        </a>
+    {% endif %}
 </header>
 
 {% block content %} {% endblock %}
@@ -63,7 +69,7 @@
                     <li><a class="m3-footer-link" href="index.php">Accueil</a></li>
                     <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Signalements</a></li>
                     <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Boîte à idées</a></li>
-                    <li><a class="m3-footer-link" href="#">Connexion</a></li>
+                    <li><a class="m3-footer-link" href="index.php?controleur=utilisateur&amp;methode=afficherConnexion">Connexion</a></li>
                 </ul>
             </div>
             <div class="col-6 col-lg-4">
