@@ -3,6 +3,10 @@
 require_once "vendor/autoload.php";
 require_once "config/config.class.php";
 date_default_timezone_set(Config::get('localization')['timezone']);
+
+// Démarrer la session
+session_start();
+
 require_once "config/twig.php";
 
 // Contrôleurs

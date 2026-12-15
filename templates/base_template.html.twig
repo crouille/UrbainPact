@@ -11,6 +11,13 @@
     <nav>
         <a href="index.php?controleur=probleme&methode=lister">Problèmes</a>
     </nav>
+    {% if utilisateurConnecte %}
+        <span>Connecté : {{ utilisateurConnecte.prenom }} {{ utilisateurConnecte.nom }}</span>
+        <a href="index.php?controleur=utilisateur&methode=deconnecter">Se déconnecter</a>
+    {% else %}
+        <a href="index.php?controleur=utilisateur&methode=afficherConnexion">Se connecter</a>
+        <a href="index.php?controleur=utilisateur&methode=afficherInscription">Créer un compte</a>
+    {% endif %}
 </header>
 
 {% block content %} {% endblock %}
