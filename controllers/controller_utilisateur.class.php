@@ -3,15 +3,33 @@
 use TWIG\Loader\FilesystemLoader;
 use TWIG\Environment;
 
+/**
+ * @brief Contrôleur des comptes utilisateurs : connexion, déconnexion et inscription.
+ * @details Chaque méthode publique correspond à une page ou à un traitement de formulaire,
+ *          appelé par index.php?controleur=utilisateur&methode= suivi du nom de la méthode.
+ *          Les méthodes afficher... montrent un formulaire, les méthodes traiter... reçoivent
+ *          son envoi (POST), valident les données côté serveur puis redirigent.
+ */
 class ControllerUtilisateur extends Controller
 {
-    // Constructeur
+    /**
+     * @brief Constructeur, transmet le chargeur et l'environnement Twig au contrôleur parent.
+     * @param FilesystemLoader $l Chargeur des templates Twig
+     * @param Environment $t Environnement Twig
+     */
     public function __construct(FilesystemLoader $l, Environment $t)
     {
         parent::__construct($l, $t);
     }
 
-    // Méthodes spécifiques
+    /**
+     * @brief Affiche le formulaire de connexion.
+     * @details Affiche aussi le message de succès quand on arrive depuis une inscription
+     *          réussie (paramètre GET inscription=ok).
+     * @param string|null $erreur Message d'erreur de la tentative précédente, null s'il n'y en a pas
+     * @param string $email Adresse e-mail déjà saisie, pour pré-remplir le champ
+     * @return void
+     */
     public function afficherConnexion(?string $erreur = null, string $email = ''): void
     {
         $template = $this->getTwig()->load('connexion.html.twig');
@@ -22,6 +40,15 @@ class ControllerUtilisateur extends Controller
             'inscriptionReussie' => ($this->getGet()['inscription'] ?? '') === 'ok',
         ]);
     }
+    /**
+     * @brief Traite le formulaire de connexion.
+     * @details Vérifie le format de l'e-mail, cherche l'utilisateur en base puis compare le mot de passe
+     *          saisi à son hash avec password_verify(). En cas de succès, l'identifiant de session est
+     *          régénéré (protection contre la fixation de session), les informations utiles sont mises
+     *          en session et l'utilisateur est redirigé vers la liste des problèmes.
+     *          En cas d'échec, le message ne précise pas si c'est l'e-mail ou le mot de passe qui est faux.
+     * @return void
+     */
     public function traiterConnexion(): void
     {
         $post = $this->getPost() ?? []; // si _POST est vide ça affecte un tableau vide
@@ -52,6 +79,12 @@ class ControllerUtilisateur extends Controller
             $this->afficherConnexion('Adresse email ou mot de passe incorrect.', $email);
         }
     }
+    /**
+     * @brief Déconnecte l'utilisateur puis redirige vers l'accueil.
+     * @details Vide la session, supprime le cookie de session côté navigateur
+     *          et détruit la session côté serveur.
+     * @return void
+     */
     public function deconnecter(): void
     {
         $_SESSION = [];
@@ -65,6 +98,12 @@ class ControllerUtilisateur extends Controller
         exit;
     }
 
+    /**
+     * @brief Affiche le formulaire d'inscription.
+     * @param array $erreurs Messages d'erreur de la soumission précédente (vide au premier affichage)
+     * @param array $saisie Valeurs déjà saisies, pour pré-remplir le formulaire (jamais le mot de passe)
+     * @return void
+     */
     public function afficherInscription(array $erreurs = [], array $saisie = []): void
     {
         $template = $this->getTwig()->load('inscription.html.twig');
@@ -75,6 +114,16 @@ class ControllerUtilisateur extends Controller
         ]);
     }
 
+    /**
+     * @brief Traite le formulaire d'inscription.
+     * @details Valide toutes les données côté serveur (les contrôles HTML5 ne sont qu'un confort),
+     *          vérifie que la date de naissance existe et que l'e-mail n'est pas déjà utilisé.
+     *          En cas d'erreur, réaffiche le formulaire avec les messages et la saisie.
+     *          Sinon, hache le mot de passe avec password_hash(), enregistre l'utilisateur et son
+     *          adresse, puis redirige vers la connexion (Post/Redirect/Get).
+     * @return void
+     * @throws PDOException Si l'enregistrement en base échoue
+     */
     public function traiterInscription(): void
     {
         $post = $this->getPost() ?? [];
@@ -126,6 +175,13 @@ class ControllerUtilisateur extends Controller
     }
 
 
+    /**
+     * @brief Donne les règles de validation du formulaire d'inscription, pour la classe Validator.
+     * @details Les longueurs maximales sont celles des colonnes de up_utilisateur et up_adresse.
+     *          Le mot de passe suit la règle de robustesse de l'atelier authentification et est
+     *          limité à 72 caractères, car bcrypt ignore ce qui dépasse 72 octets.
+     * @return array Règles indexées par le nom des champs du formulaire
+     */
     private function reglesInscription(): array
     {
         $formatNomPropre = "/^[a-zA-ZÀ-ÿ' -]+$/u";

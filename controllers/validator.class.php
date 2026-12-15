@@ -1,9 +1,17 @@
 <?php
 
+/**
+ * @brief Validation côté serveur des données d'un formulaire à partir d'un tableau de règles.
+ * @details Reprise de la classe Validator de l'atelier « validation des formulaires » (version 6),
+ *          avec deux ajouts : la règle 'libelle' (nom du champ affiché dans les messages)
+ *          et mb_strlen() pour compter les caractères et non les octets.
+ */
 class Validator
 {
-    private array $regles; // Les règles de validation à vérifier
-    private array $messagesErreurs = []; // Les messages d'erreurs standardisés.
+    /** @brief Les règles de validation à vérifier, indexées par nom de champ. */
+    private array $regles;
+    /** @brief Les messages d'erreur produits par la dernière validation. */
+    private array $messagesErreurs = [];
 
     /**
      * @brief Constructeur de la classe Validator qui prend en paramètre un tableau de règles de validation.
