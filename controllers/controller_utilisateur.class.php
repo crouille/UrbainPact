@@ -37,7 +37,13 @@ class ControllerUtilisateur extends Controller
         $utilisateur = $manager->findByEmail($email);
 
         if ($utilisateur !== null && password_verify($motDePasse, $utilisateur->getMotDePasse())) {
-            $_SESSION['utilisateur'] =  [$utilisateur->getId(), $utilisateur->getNom(), $utilisateur->getPrenom(), $utilisateur->getRole()];
+            session_regenerate_id(true);
+            $_SESSION['utilisateur'] = [
+                'id' => $utilisateur->getId(),
+                'prenom' => $utilisateur->getPrenom(),
+                'nom' => $utilisateur->getNom(),
+                'role' => $utilisateur->getRole()
+            ];
             header('Location: index.php?controleur=probleme&methode=lister');
             exit;
         }
