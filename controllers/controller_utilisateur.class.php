@@ -63,4 +63,14 @@ class ControllerUtilisateur extends Controller
         header('Location: index.php');
         exit;
     }
+
+    public function afficherInscription(array $erreurs = [], array $saisie = []): void
+    {
+        $template = $this->getTwig()->load('inscription.html.twig');
+        echo $template->render([
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+            'menu' => 'inscription'
+        ]);
+    }
 }

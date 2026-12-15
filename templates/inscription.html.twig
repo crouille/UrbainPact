@@ -1,0 +1,85 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Inscription - {{ config.website.title }}{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Créer un compte</h1>
+
+        {% if erreurs is not empty %}
+            <div role="alert">
+                <p>Le compte n'a pas pu être créé :</p>
+                <ul>
+                    {% for erreur in erreurs %}
+                        <li>{{ erreur }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form action="index.php?controleur=utilisateur&methode=traiterInscription" method="post">
+            <fieldset>
+                <legend>Identité</legend>
+
+                <label for="prenom">Prénom :</label>
+                <input type="text" name="prenom" id="prenom" value="{{ saisie.prenom|default('') }}"
+                       required maxlength="100" autocomplete="given-name">
+                <br>
+                <label for="nom">Nom :</label>
+                <input type="text" name="nom" id="nom" value="{{ saisie.nom|default('') }}"
+                       required maxlength="100" autocomplete="family-name">
+                <br>
+                <label for="dateNaissance">Date de naissance :</label>
+                <input type="date" name="dateNaissance" id="dateNaissance" value="{{ saisie.dateNaissance|default('') }}"
+                       required min="1900-01-01" max="{{ 'now'|date('Y-m-d') }}" autocomplete="bday">
+            </fieldset>
+
+            <fieldset>
+                <legend>Adresse</legend>
+
+                <label for="numeroRue">Numéro :</label>
+                <input type="text" name="numeroRue" id="numeroRue" value="{{ saisie.numeroRue|default('') }}"
+                       inputmode="numeric" pattern="\d{1,5}" title="Uniquement des chiffres (facultatif)">
+                <br>
+                <label for="libelleRue">Rue :</label>
+                <input type="text" name="libelleRue" id="libelleRue" value="{{ saisie.libelleRue|default('') }}"
+                       required maxlength="100" placeholder="Rue de la République">
+                <br>
+                <label for="complementAdresse">Complément (facultatif) :</label>
+                <input type="text" name="complementAdresse" id="complementAdresse" value="{{ saisie.complementAdresse|default('') }}"
+                       maxlength="100" placeholder="Bâtiment, étage...">
+                <br>
+                <label for="codePostal">Code postal :</label>
+                <input type="text" name="codePostal" id="codePostal" value="{{ saisie.codePostal|default('') }}"
+                       required inputmode="numeric" pattern="\d{5}" title="5 chiffres, par exemple 69001" autocomplete="postal-code">
+                <br>
+                <label for="ville">Ville :</label>
+                <input type="text" name="ville" id="ville" value="{{ saisie.ville|default('') }}"
+                       required maxlength="100" autocomplete="address-level2">
+            </fieldset>
+
+            <fieldset>
+                <legend>Connexion</legend>
+
+                <label for="email">Adresse e-mail :</label>
+                <input type="email" name="email" id="email" value="{{ saisie.email|default('') }}"
+                       required maxlength="100" placeholder="prenom.nom@exemple.fr" autocomplete="email">
+                <br>
+                <label for="mot_de_passe">Mot de passe :</label>
+                <input type="password" name="mot_de_passe" id="mot_de_passe" required minlength="12" maxlength="72"
+                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{12,72}"
+                       aria-describedby="aide-mot-de-passe" autocomplete="new-password">
+                <p id="aide-mot-de-passe">
+                    De 12 à 72 caractères, avec au moins une majuscule, une minuscule, un chiffre
+                    et un caractère spécial parmi @ $ ! % * ? &amp;. Lettres sans accent uniquement.
+                </p>
+                <label for="confirmation">Confirmer le mot de passe :</label>
+                <input type="password" name="confirmation" id="confirmation" required autocomplete="new-password">
+            </fieldset>
+
+            <input type="submit" value="Créer mon compte">
+        </form>
+
+        <p>Déjà un compte ? <a href="index.php?controleur=utilisateur&methode=afficherConnexion">Se connecter</a></p>
+    </main>
+{% endblock %}
