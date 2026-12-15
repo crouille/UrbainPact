@@ -7,7 +7,7 @@ try {
 
     if ($controleurName == "" && $methode == "") {
         $controleurName = "probleme";
-        $methode = "lister";
+        $methode = "accueil";
     }
 
     if ($controleurName == "") {

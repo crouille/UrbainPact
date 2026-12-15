@@ -40,4 +40,45 @@ class ControllerProbleme extends Controller
             'problemes' => $problemes
         ));
     }
+    
+    /**
+     * @brief Affiche la page d'accueil du site.
+     *
+     * @details Récupère les problèmes depuis la base de données, calcule le nombre
+     * de signalements, de problèmes résolus et d'idées, puis affiche le template
+     * Twig 'accueil.html.twig'.
+     *
+     * @throws \Exception Si une erreur survient lors du chargement du template Twig.
+     */
+    public function accueil()
+    {
+        $manager = new ProblemeDAO($this->getPdo());
+        $problemes = $manager->findAllWithDetail();
+        
+        // les 3 variables envoyés a la page d'accueil
+        $nbSignalements = 0;
+        $nbResolus = 0;
+        $nbIdees = 0;
+        
+        foreach ($problemes as $probleme) {
+            if ($probleme->getType()) {
+                $nbSignalements++;
+            } else {
+                $nbIdees++;
+            }
+
+            if ($probleme->getEtat() == 'résolu') {
+                $nbResolus++;
+            }
+        }
+
+        $template = $this->getTwig()->load('accueil.html.twig');
+        echo $template->render(array(
+            'problemes' => $problemes,
+            'nbSignalements' => $nbSignalements,
+            'nbResolus' => $nbResolus,
+            'nbIdees' => $nbIdees,
+            'menu' => 'accueil'
+        ));
+    } 
 }
