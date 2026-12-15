@@ -61,14 +61,14 @@ class Validator
         $nom = $regles['libelle'] ?? $champ;
 
         // 1. Vérification de la règle "obligatoire" avant toute autre validation.
-        if (isset($regles['obligatoire']) && $regles['obligatoire'] && empty($valeur))
+        if (isset($regles['obligatoire']) && $regles['obligatoire'] && ($valeur === null || $valeur === ''))
         {
             $this->messagesErreurs[] = "Le champ « $nom » est obligatoire.";
             return false; // Arrêter ici si le champ est obligatoire et vide
         }
 
         // 2. Si le champ est vide et non obligatoire, aucune autre validation n'est nécessaire
-        if (empty($valeur) && (!isset($regles['obligatoire']) || !$regles['obligatoire']))
+        if (($valeur === null || $valeur === '') && (!isset($regles['obligatoire']) || !$regles['obligatoire']))
         {
             return true;
         }

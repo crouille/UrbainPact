@@ -39,7 +39,7 @@
 
                 <label for="numeroRue">Numéro :</label>
                 <input type="text" name="numeroRue" id="numeroRue" value="{{ saisie.numeroRue|default('') }}"
-                       inputmode="numeric" pattern="\d{1,5}" title="Uniquement des chiffres (facultatif)">
+                       inputmode="numeric" pattern="[1-9]\d{0,4}" title="Un nombre de 1 à 99999 (facultatif)">
                 <br>
                 <label for="libelleRue">Rue :</label>
                 <input type="text" name="libelleRue" id="libelleRue" value="{{ saisie.libelleRue|default('') }}"

@@ -198,7 +198,10 @@ class ControllerUtilisateur extends Controller
      */
     private function reglesInscription(): array
     {
-        $formatNomPropre = "/^[a-zA-ZÀ-ÿ' -]+$/u";
+        // Lettres de tous les alphabets, séparées par UN apostrophe (droit ou typographique), espace ou tiret
+        $formatNomPropre = "/^\p{L}+(?:['’ -]\p{L}+)*$/uD";
+        // Tout sauf les caractères de contrôle (bip, retour chariot, séquences de terminal...)
+        $formatTexteLibre = '/^[^\p{Cc}]+$/uD';
 
         return [
             'prenom' => ['libelle' => 'Prénom', 'obligatoire' => true, 'longueur_max' => 100, 'format' => $formatNomPropre],
@@ -206,9 +209,9 @@ class ControllerUtilisateur extends Controller
             'dateNaissance' => ['libelle' => 'Date de naissance', 'obligatoire' => true, 'format' => '/^\d{4}-\d{2}-\d{2}$/',
                 'plage_min' => '1900-01-01', 'plage_max' => date('Y-m-d')],
             'email' => ['libelle' => 'Adresse e-mail', 'obligatoire' => true, 'longueur_max' => 100, 'format' => FILTER_VALIDATE_EMAIL],
-            'numeroRue' => ['libelle' => 'Numéro', 'obligatoire' => false, 'format' => '/^\d{1,5}$/'],
-            'libelleRue' => ['libelle' => 'Rue', 'obligatoire' => true, 'longueur_max' => 100],
-            'complementAdresse' => ['libelle' => "Complément d'adresse", 'obligatoire' => false, 'longueur_max' => 100],
+            'numeroRue' => ['libelle' => 'Numéro', 'obligatoire' => false, 'format' => '/^[1-9]\d{0,4}$/'],
+            'libelleRue' => ['libelle' => 'Rue', 'obligatoire' => true, 'longueur_max' => 100, 'format' => $formatTexteLibre],
+            'complementAdresse' => ['libelle' => "Complément d'adresse", 'obligatoire' => false, 'longueur_max' => 100, 'format' => $formatTexteLibre],
             'codePostal' => ['libelle' => 'Code postal', 'obligatoire' => true, 'format' => '/^\d{5}$/'],
             'ville' => ['libelle' => 'Ville', 'obligatoire' => true, 'longueur_max' => 100, 'format' => $formatNomPropre],
             'mot_de_passe' => ['libelle' => 'Mot de passe', 'obligatoire' => true,
