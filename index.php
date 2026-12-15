@@ -29,6 +29,12 @@ try {
 
     $controleur = ControllerFactory::getController($controleurName, $loader, $twig);
     $controleur->call($methode);
+} catch (PDOException $e) {
+    error_log($e);
+    die("Erreur : problème d'accès aux données.");
 } catch (Exception $e) {
-    die("Erreur : " . $e->getMessage());
+    die('Erreur : ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
+} catch (Error $e) {
+    error_log($e);
+    die('Erreur : requête invalide.');
 }
