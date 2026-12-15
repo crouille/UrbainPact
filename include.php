@@ -10,6 +10,7 @@ session_start();
 require_once "config/twig.php";
 
 // Contrôleurs
+require_once "controllers/validator.class.php";
 require_once "controllers/controller.class.php";
 require_once "controllers/controller_factory.class.php";
 require_once "controllers/controller_probleme.class.php";

@@ -8,6 +8,10 @@
             <p role="alert">{{ erreur }}</p>
         {% endif %}
 
+        {% if inscriptionReussie %}
+            <p role="status">Votre compte a été créé. Vous pouvez vous connecter.</p>
+        {% endif %}
+
         <form action="index.php?controleur=utilisateur&methode=traiterConnexion" method="post">
             <label for="email">Votre adresse e-mail :</label>
             <input type="email" name="email" id="email" value="{{ email }}" required>

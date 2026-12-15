@@ -54,4 +54,47 @@ class UtilisateurDao
         $utilisateur->setMotDePasse($ligne['mdp']);
         return $utilisateur;
     }
+
+    public function enregistrerUtilisateur(Utilisateur $utilisateur): void
+    {
+        $prefixe = Config::get('database')['prefixe'];
+        $adresse = $utilisateur->getAdresse();
+
+        try {
+            $this->pdo->beginTransaction();
+
+            $sql = "INSERT INTO " . $prefixe . "adresse (numeroRue, libelleRue, complementAdresse, codePostal, ville)
+                VALUES (:numeroRue, :libelleRue, :complementAdresse, :codePostal, :ville)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':numeroRue' => $adresse->getNumeroRue(),
+                ':libelleRue' => $adresse->getLibelleRue(),
+                ':complementAdresse' => $adresse->getComplementAdresse(),
+                ':codePostal' => $adresse->getCodePostal(),
+                ':ville' => $adresse->getVille()
+            ]);
+            $idAdresse = (int) $this->pdo->lastInsertId();
+
+            $sql = "INSERT INTO " . $prefixe . "utilisateur (prenom, nom, dateNaissance, email, mdp, idAdresse)
+                VALUES (:prenom, :nom, :dateNaissance, :email, :mdp, :idAdresse)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':prenom' => $utilisateur->getPrenom(),
+                ':nom' => $utilisateur->getNom(),
+                ':dateNaissance' => $utilisateur->getDateNaissance()->format('Y-m-d'),
+                ':email' => $utilisateur->getEmail(),
+                ':mdp' => $utilisateur->getMotDePasse(),
+                ':idAdresse' => $idAdresse
+            ]);
+            $idUtilisateur = (int) $this->pdo->lastInsertId();
+
+            $this->pdo->commit();
+
+            $adresse->setIdAdresse($idAdresse);
+            $utilisateur->setId($idUtilisateur);
+        } catch (PDOException $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+    }
 }
