@@ -1,0 +1,72 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Problèmes{% endblock %}
+
+{% block content %}
+    <main>
+        <h1>Problèmes</h1>
+        {% for probleme in problemes %}
+            <div>
+                <h2>{{ probleme.titre }}</h2>
+                <p>Id : {{ probleme.idprobleme }}</p>
+                <p>Description : {{ probleme.description }}</p>
+                <p>Catégories :
+                    {% for categorie in probleme.categories %}
+                        {{ categorie.libelle }}
+                        {% if not loop.last %}
+                            ,
+                        {% endif %}
+                    {% else %}
+                        Non Catégorisé
+                    {% endfor %}
+                </p>
+                <p>Type : 
+                    {% if probleme.type %}
+                    signalement
+                    {% else %}
+                    idée
+                    {% endif %}
+                </p>
+                <p>Date : {{ probleme.dateHeure|date('d/m/Y à H:i') }}</p>
+                <p>Upvotes : {{ probleme.upvote }} | Downvotes : {{ probleme.downvote }}</p>
+                <p>État : {{ probleme.etat }}</p>
+                <p>Coordonnées : <br>
+                Latitude : {{ probleme.coordonnees.latitude }} <br>
+                Longitude : {{ probleme.coordonnees.longitude }}
+                </p>
+                {% if probleme.adresse.idadresse is defined %}
+                    <p>Adresse : <br>
+                    Numéro de rue : {{ probleme.adresse.numerorue }} <br>
+                    Nom de la rue : {{ probleme.adresse.libellerue }} <br>
+                    {% if probleme.adresse.complementadresse is defined %}
+                        Complément d'adresse : {{ probleme.adresse.complementadresse }}<br>
+                    {% endif %}
+                    Code postal : {{ probleme.adresse.codepostal }}<br>
+                    Ville : {{ probleme.adresse.ville }}
+                {% endif %}
+                </p>
+                <p>Chemins médias :</p>
+                <ul>
+                    {% for media in probleme.medias %}
+                        {% if media.type %}
+                            <li>
+                                <img src="{{ media.url }}">
+                            </li>
+                        {% else %}
+                            <li>
+                                <video controls width="640">
+                                    <source src="{{ media.url }}" type="video/mp4">
+                                </video>
+                            </li>
+                        {% endif %}
+                    {% else %}
+                        <li>Aucune photo</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <hr>
+        {% else %}
+            <p>Aucun probleme.</p>
+        {% endfor %}
+    </main>
+{% endblock %}
