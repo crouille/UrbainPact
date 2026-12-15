@@ -41,15 +41,36 @@ class ControllerProbleme extends Controller
         ));
     }
     
-    // fonction de test pour afficher la page 
+    // affiche l'accueil et récupère les signalements de la ville et le nombre d'idée
     public function accueil()
     {
         $manager = new ProblemeDAO($this->getPdo());
         $problemes = $manager->findAllWithDetail();
+        
+        // les 3 variables envoyés a la page d'accueil
+        $nbSignalements = 0;
+        $nbResolus = 0;
+        $nbIdees = 0;
+
+        foreach ($problemes as $probleme) {
+            if ($probleme->getType()) {
+                $nbSignalements++;
+            } else {
+                $nbIdees++;
+            }
+
+            if ($probleme->getEtat() == 'Terminé') {
+                $nbResolus++;
+            }
+        }
 
         $template = $this->getTwig()->load('accueil.html.twig');
         echo $template->render(array(
-            'problemes' => $problemes
+            'problemes' => $problemes,
+            'nbSignalements' => $nbSignalements,
+            'nbResolus' => $nbResolus,
+            'nbIdees' => $nbIdees,
+            'menu' => 'accueil'
         ));
-    }
+    } 
 }
