@@ -7,7 +7,7 @@ class Categorie
 
     public function __construct(?int $id = null, ?string $l = null)
     {
-        $this->setId($id);
+        $this->setIdcategorie($id);
         $this->setLibelle($l);
     }
 
@@ -16,7 +16,7 @@ class Categorie
         return $this->idcategorie;
     }
 
-    public function setId(?int $idcategorie): void
+    public function setIdcategorie(?int $idcategorie): void
     {
         $this->idcategorie = $idcategorie;
     }

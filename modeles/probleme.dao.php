@@ -24,9 +24,11 @@ class ProblemeDAO
         $prefixe = Config::get('database')['prefixe'];
         $sql = "SELECT P.*,
         COUNT(CASE WHEN V.type = 1 THEN 1 END) as upvotes,
+        COUNT(CASE WHEN V.type = 0 THEN 1 END) as downvotes
         FROM " . $prefixe . "probleme P
-        INNER JOIN " . $prefixe . "voter V ON P.id = V.idprobleme
-        ORDER BY P.dateHeure DESC, upvotes DESC, id";
+        LEFT JOIN " . $prefixe . "voter V ON P.idprobleme = V.idprobleme
+        GROUP BY P.*
+        ORDER BY P.dateHeure DESC, upvotes DESC, P.idprobleme";
         $pdoStatement = $this->getPdo()->prepare($sql);
         $pdoStatement->execute();
         $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
@@ -47,8 +49,8 @@ class ProblemeDAO
         A.idadresse as adresse_id, A.numerorue as adresse_numerorue, A.libellerue as adresse_libellerue, A.complementadresse as adresse_complement, A.codepostal as adresse_codepostal, A.ville as adresse_ville
         FROM " . $prefixe . "probleme P
         LEFT JOIN " . $prefixe . "voter V ON P.idprobleme = V.idprobleme
-        INNER JOIN " . $prefixe . "rattacher R ON P.idprobleme = R.idprobleme
-        INNER JOIN " . $prefixe . "categorie C ON R.idcategorie = C.idcategorie
+        LEFT JOIN " . $prefixe . "rattacher R ON P.idprobleme = R.idprobleme
+        LEFT JOIN " . $prefixe . "categorie C ON R.idcategorie = C.idcategorie
         LEFT JOIN " . $prefixe . "media M ON P.idprobleme = M.idprobleme
         INNER JOIN " . $prefixe . "coordonnees CR ON CR.idcoordonnees = P.idcoordonnees
         LEFT JOIN " . $prefixe . "adresse A ON A.idadresse = CR.idadresse

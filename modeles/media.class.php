@@ -8,7 +8,7 @@ class Media
 
     public function __construct(?int $id = null, ?string $u = null, ?bool $t = null)
     {
-        $this->setId($id);
+        $this->setIdmedia($id);
         $this->setUrl($u);
         $this->setType($t);
     }
@@ -18,7 +18,7 @@ class Media
         return $this->idmedia;
     }
 
-    public function setId(?int $idmedia): void
+    public function setIdmedia(?int $idmedia): void
     {
         $this->idmedia = $idmedia;
     }
