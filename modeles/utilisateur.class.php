@@ -8,9 +8,11 @@ class Utilisateur {
     private ?DateTime $dateNaissance;
     private ?string $email;
     private ?string $motDePasse;
+    private ?Adresse $adresse;
 
     public function __construct(?int $id = null, ?string $role = null, ?string $prenom = null, ?string $nom = null,
-                                ?DateTime $dateNaissance = null, ?string $email = null, ?string $motDePasse = null) {
+                                ?DateTime $dateNaissance = null, ?string $email = null, ?string $motDePasse = null,
+                                ?Adresse $adresse = null) {
         $this->id = $id;
         $this->role = $role;
         $this->prenom = $prenom;
@@ -18,6 +20,7 @@ class Utilisateur {
         $this->dateNaissance = $dateNaissance;
         $this->email = $email;
         $this->motDePasse = $motDePasse;
+        $this->adresse = $adresse;
     }
 
     public function getId(): ?int
@@ -89,6 +92,13 @@ class Utilisateur {
     {
         $this->nom = $nom;
     }
+    public function getAdresse(): ?Adresse
+    {
+        return $this->adresse;
+    }
 
-
+    public function setAdresse(?Adresse $adresse): void
+    {
+        $this->adresse = $adresse;
+    }
 }
