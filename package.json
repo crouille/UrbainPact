@@ -1,5 +1,11 @@
 {
   "dependencies": {
     "bootstrap": "^5.3.8"
+  },
+  "scripts": {
+    "build-css": "sass SCSS/custom.scss CSS/styles.css"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
   }
 }

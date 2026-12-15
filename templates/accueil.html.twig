@@ -4,87 +4,142 @@
 
 {% block content %}
     <main>
-        {# 1. Hero : nom, slogan, texte, boutons, photos #}
-        <section>
-            <h1>{{ config.website.title }}</h1>
-            <p>Signalez, Proposez, Améliorez</p>
-            <p>Signalez en quelques secondes les problèmes de votre ville et suivez leur traitement par la mairie.</p>
-            <a href="index.php?controleur=probleme&methode=lister">Accéder aux signalements</a>
-            <a href="index.php?controleur=probleme&methode=lister">Proposer une idée</a>
-            <img src="images/accueil-cathedrale.jpg" alt="Cathédrale Sainte-Marie de Bayonne">
-            <img src="images/accueil-quais.jpg" alt="Quais de la Nive à Bayonne">
+        <section class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h1 class="m3-brand-title fw-bold">{{ config.website.title }}</h1>
+                    <p class="m3-hero-subtitle">Signalez, Proposez,<br>Améliorez</p>
+                    <p class="m3-text-muted">Signalez en quelques secondes les problèmes de votre ville et suivez leur traitement par la mairie.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="index.php?controleur=probleme&amp;methode=lister" class="btn btn-primary">Accéder aux signalements</a>
+                        <a href="index.php?controleur=probleme&amp;methode=lister" class="btn btn-tonal">Proposer une idée</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="m3-hero-logo-card">
+                        <img src="images/logo-urbainpact.png" alt="Logo {{ config.website.title }}">
+                    </div>
+                </div>
+            </div>
         </section>
-        {# 2. Carte explicative #}
-        <section>
-            <h2>Un lampadaire en panne, un banc cassé, un trottoir abîmé ?</h2>
-            <p>
-                {{ config.website.title }} relie les citoyens et les services de la mairie.
-                Localisez le problème sur la carte, ajoutez une photo et une description :
-                la mairie le trie, le priorise et vous tient informé.
-            </p>
+
+        <section class="container pb-5">
+            <div class="m3-intro-card p-4 p-md-5">
+                <h2 class="fs-4 fw-bold mb-3">Un lampadaire en panne, un banc cassé, un trottoir abîmé ?</h2>
+                <p class="mb-0 m3-text-muted">
+                    {{ config.website.title }} relie les citoyens et les services de la mairie.
+                    Localisez le problème sur la carte, ajoutez une photo et une description :
+                    la mairie le trie, le priorise et vous tient informé.
+                </p>
+            </div>
         </section>
-        {# 3. Comment ça marche : 4 étapes #}
-        <section>
-            <h2>Comment ça marche</h2>
-            <article>
-                <h3>Signalez</h3>
-                <p>Localisez le problème sur la carte, ajoutez une photo et une description.</p>
-            </article>
-            <article>
-                <h3>Votez</h3>
-                <p>Soutenez les signalements qui vous concernent pour les faire monter dans la file.</p>
-            </article>
-            <article>
-                <h3>Suivez</h3>
-                <p>Suivez chaque étape du traitement, en temps réel.</p>
-                <ul>
-                    <li>Signalé</li>
-                    <li>En cours</li>
-                    <li>Résolu</li>
-                </ul>
-            </article>
-            <article>
-                <h3>Proposez</h3>
-                <p>Une amélioration pour votre quartier ? Déposez votre idée, la mairie l'étudie.</p>
-            </article>
+
+        <section class="container pb-5">
+            <h2 class="fw-bold mb-4">Comment ça marche</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <article class="m3-step-card p-4">
+                        <span class="m3-icon-circle m3-icon-circle--green mb-3">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                        </span>
+                        <h3 class="h5 fw-bold">Signalez</h3>
+                        <p class="mb-0 m3-text-muted">Localisez le problème sur la carte, ajoutez une photo et une description.</p>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="m3-step-card p-4">
+                        <span class="m3-icon-circle m3-icon-circle--sage mb-3">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4V10h3Zm0 10h10.5a2 2 0 0 0 1.9-1.4l1.5-5A2 2 0 0 0 19 11h-5l.8-4.1A2.4 2.4 0 0 0 12.5 4L7 10v10Z"/></svg>
+                        </span>
+                        <h3 class="h5 fw-bold">Votez</h3>
+                        <p class="mb-0 m3-text-muted">Soutenez les signalements qui vous concernent pour les faire monter dans la file.</p>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="m3-step-card p-4">
+                        <span class="m3-icon-circle m3-icon-circle--blue mb-3">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>
+                        </span>
+                        <h3 class="h5 fw-bold">Suivez</h3>
+                        <p class="mb-0 m3-text-muted">Suivez chaque étape du traitement, en temps réel.</p>
+                        <div class="d-flex flex-column gap-2 mt-3">
+                            <span class="m3-badge m3-badge--signale">Signalé</span>
+                            <span class="m3-badge m3-badge--encours">En cours</span>
+                            <span class="m3-badge m3-badge--resolu">Résolu</span>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="m3-step-card p-4">
+                        <span class="m3-icon-circle m3-icon-circle--green mb-3">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14.5a7 7 0 1 1 8 0c-1 .7-1.5 1.5-1.5 2.5h-5c0-1-.5-1.8-1.5-2.5Z"/></svg>
+                        </span>
+                        <h3 class="h5 fw-bold">Proposez</h3>
+                        <p class="mb-0 m3-text-muted">Une amélioration pour votre quartier ? Déposez votre idée, la mairie l'étudie.</p>
+                    </article>
+                </div>
+            </div>
         </section>
-    
-        {# 4. Votre ville en chiffres : valeurs envoyées par le contrôleur #}
-        <section>
-            <h2>Votre ville en chiffres</h2>
-            <article>
-                <p>{{ nbSignalements }}</p>
-                <p>signalements reçus</p>
-            </article>
-            <article>
-                <p>{{ nbResolus }}</p>
-                <p>problèmes résolus</p>
-            </article>
-            <article>
-                <p>{{ nbIdees }}</p>
-                <p>idées proposées</p>
-            </article>
+
+        <section class="m3-stats-band py-5">
+            <div class="container">
+                <h2 class="fw-bold mb-4">Votre ville en chiffres</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <article class="card p-4 p-md-5 h-100">
+                            <p class="m3-stat-number mb-2">{{ nbSignalements }}</p>
+                            <p class="mb-0 fw-semibold m3-text-muted">signalements reçus</p>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card p-4 p-md-5 h-100">
+                            <p class="m3-stat-number mb-2">{{ nbResolus }}</p>
+                            <p class="mb-0 fw-semibold m3-text-muted">problèmes résolus</p>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card p-4 p-md-5 h-100">
+                            <p class="m3-stat-number mb-2">{{ nbIdees }}</p>
+                            <p class="mb-0 fw-semibold m3-text-muted">idées proposées</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
         </section>
-        
-        {# 5. Les signalements près de vous : 3 derniers problèmes #}
-        <section>
-            <h2>Les signalements près de vous</h2>
+
+        <section class="container py-5">
+            <h2 class="fw-bold mb-4">Les signalements près de vous</h2>
             {# Carte OpenStreetMap, à réactiver quand la partie carte sera faite :
             <div id="carte"></div>
             #}
-            {% for probleme in problemes|slice(0, 3) %}
-                <article>
-                    <h3>{{ probleme.titre }}</h3>
-                    <p>{{ probleme.etat }}</p>
-                </article>
-            {% else %}
-                <p>Aucun signalement pour le moment.</p>
-            {% endfor %}
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for probleme in problemes|slice(0, 3) %}
+                    <div class="col">
+                        <article class="card p-4 h-100">
+                            <h3 class="h5 fw-bold mb-3">{{ probleme.titre }}</h3>
+                            {% set etat_min = probleme.etat|lower %}
+                            {% if etat_min == 'signalé' %}
+                                <span class="m3-badge m3-badge--signale align-self-start">{{ probleme.etat }}</span>
+                            {% elseif etat_min == 'en cours' %}
+                                <span class="m3-badge m3-badge--encours align-self-start">{{ probleme.etat }}</span>
+                            {% else %}
+                                <span class="m3-badge m3-badge--resolu align-self-start">{{ probleme.etat }}</span>
+                            {% endif %}
+                        </article>
+                    </div>
+                {% else %}
+                    <div class="col">
+                        <p class="m3-text-muted">Aucun signalement pour le moment.</p>
+                    </div>
+                {% endfor %}
+            </div>
         </section>
-        {# 6. Bandeau final #}
-        <section>
-            <h2>Un problème dans votre rue ?</h2>
-            <a href="index.php?controleur=probleme&methode=lister">Accéder aux signalements</a>
+
+        <section class="container pb-5">
+            <div class="m3-cta-band p-4 p-md-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                <h2 class="h3 fw-bold mb-0">Un problème dans votre rue ?</h2>
+                <a href="index.php?controleur=probleme&amp;methode=lister" class="btn btn-light">Accéder aux signalements</a>
+            </div>
         </section>
     </main>
 {% endblock %}
