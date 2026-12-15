@@ -28,8 +28,11 @@ class Controller
 
     public function call(string $methode): mixed
     {
-        if (!method_exists($this, $methode)) {
-            throw new Exception("La méthode " . $methode . " n'existe pas dans le controller " . __CLASS__);
+        // Seules les méthodes publiques des contrôleurs enfants sont des pages :
+        // ni les méthodes de Controller (getPdo, setTwig, call...), ni les méthodes magiques (__construct)
+        if (!method_exists($this, $methode) || method_exists(self::class, $methode)
+            || str_starts_with($methode, '__') || !is_callable([$this, $methode])) {
+            throw new Exception("La méthode " . $methode . " n'existe pas dans le controller " . static::class);
         }
         return $this->$methode();
     }

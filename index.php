@@ -2,17 +2,8 @@
 require_once "include.php";
 
 try {
-    if (isset($_GET['controleur'])) {
-        $controleurName = $_GET['controleur'];
-    } else {
-        $controleurName = "";
-    }
-
-    if (isset($_GET['methode'])) {
-        $methode = $_GET['methode'];
-    } else {
-        $methode = "";
-    }
+    $controleurName = is_string($_GET['controleur'] ?? null) ? $_GET['controleur'] : "";
+    $methode = is_string($_GET['methode'] ?? null) ? $_GET['methode'] : "";
 
     if ($controleurName == "" && $methode == "") {
         $controleurName = "probleme";
