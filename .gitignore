@@ -3,3 +3,6 @@ node_modules
 vendor
 .idea
 config/config.json
+# Scripts SQL locaux
+urbainpact_bd.sql
+urbainpact_donnees.sql
