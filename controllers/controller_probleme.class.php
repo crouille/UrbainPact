@@ -67,7 +67,7 @@ class ControllerProbleme extends Controller
                 $nbIdees++;
             }
 
-            if ($probleme->getEtat() == 'Terminé') {
+            if ($probleme->getEtat() == 'résolu') {
                 $nbResolus++;
             }
         }

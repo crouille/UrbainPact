@@ -63,9 +63,9 @@
                         <h3 class="h5 fw-bold">Suivez</h3>
                         <p class="mb-0 m3-text-muted">Suivez chaque étape du traitement, en temps réel.</p>
                         <div class="d-flex flex-column gap-2 mt-3">
-                            <span class="m3-badge m3-badge--ouvert">Ouvert</span>
+                            <span class="m3-badge m3-badge--signale">Signalé</span>
                             <span class="m3-badge m3-badge--encours">En cours</span>
-                            <span class="m3-badge m3-badge--termine">Terminé</span>
+                            <span class="m3-badge m3-badge--resolu">Résolu</span>
                         </div>
                     </article>
                 </div>
@@ -118,12 +118,12 @@
                         <article class="card p-4 h-100">
                             <h3 class="h5 fw-bold mb-3">{{ probleme.titre }}</h3>
                             {% set etat_min = probleme.etat|lower %}
-                            {% if etat_min == 'ouvert' or etat_min == 'signalé' %}
-                                <span class="m3-badge m3-badge--ouvert align-self-start">{{ probleme.etat }}</span>
+                            {% if etat_min == 'signalé' %}
+                                <span class="m3-badge m3-badge--signale align-self-start">{{ probleme.etat }}</span>
                             {% elseif etat_min == 'en cours' %}
                                 <span class="m3-badge m3-badge--encours align-self-start">{{ probleme.etat }}</span>
                             {% else %}
-                                <span class="m3-badge m3-badge--termine align-self-start">{{ probleme.etat }}</span>
+                                <span class="m3-badge m3-badge--resolu align-self-start">{{ probleme.etat }}</span>
                             {% endif %}
                         </article>
                     </div>
