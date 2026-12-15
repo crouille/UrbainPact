@@ -173,7 +173,16 @@ class ControllerUtilisateur extends Controller
         $utilisateur = new Utilisateur(null, null, $saisie['prenom'], $saisie['nom'], $dateNaissance,
             $saisie['email'], password_hash($motDePasse, PASSWORD_DEFAULT), $adresse);
 
-        $managerUtilisateur->enregistrerUtilisateur($utilisateur);
+        try {
+            $managerUtilisateur->enregistrerUtilisateur($utilisateur);
+        } catch (PDOException $e) {
+            // 1062 = doublon sur une clé UNIQUE : deux inscriptions avec le même e-mail en même temps
+            if (($e->errorInfo[1] ?? null) !== 1062) {
+                throw $e;
+            }
+            $this->afficherInscription(['Un compte existe déjà avec cette adresse e-mail.'], $saisie);
+            return;
+        }
 
         header('Location: index.php?controleur=utilisateur&methode=afficherConnexion&inscription=ok');
         exit;
