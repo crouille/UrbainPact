@@ -80,5 +80,90 @@ class ControllerProbleme extends Controller
             'nbIdees' => $nbIdees,
             'menu' => 'accueil'
         ));
-    } 
+    }
+
+    public function afficherFormulaireIdee(array $erreurs = [], array $saisie = []): void
+    {
+        $type = 0;
+        $template = $this->getTwig()->load('probleme_formulaire.html.twig');
+        echo $template->render([
+            'type' => $type,
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+            'menu' => 'ajouterProbleme'
+        ]);
+    }
+
+    public function afficherFormulaireProbleme(array $erreurs = [], array $saisie = []): void
+    {
+        $type = 1;
+        $template = $this->getTwig()->load('idee_formulaire.html.twig');
+        echo $template->render([
+            'type' => $type,
+            'erreurs' => $erreurs,
+            'saisie' => $saisie,
+            'menu' => 'ajouterProbleme'
+        ]);
+    }
+    
+    public function ajouterProbleme()
+    {
+        $post = $this->getPost();
+
+        $saisie = [];
+        foreach (['titre', 'description', 'type', 'latitude', 'longitude', 'numeroRue', 'libelleRue', 'complementAdresse', 'codePostal', 'ville'] as $champ) {
+            $saisie[$champ] = is_string($post[$champ] ?? null) ? trim($post[$champ]) : '';
+        }
+
+        if(strlen($post['titre']) < 8){
+            $erreurs[] = "Titre trop court, 8 caractères minimum autorisés";
+        }
+
+        if(strlen($post['description']) < 50){
+            $erreurs[] = "Description trop courte, 50 caractères minimum autorisés";
+        }
+
+        if(!empty($erreurs)){
+            if($post['type'] = 1){
+                $this->afficherFormulaireProbleme($erreurs, $saisie);
+            }
+            else{
+                $this->afficherFormulaireIdee($erreurs, $saisie);
+            }
+        }
+
+        $coordonnees = new Coordonnees(
+            null,
+            $saisie['latitude'],
+            $saisie['longitude']
+        );
+
+        $adresse = new Adresse(
+            $saisie['numeroRue'] === '' ? null : (int) $saisie['numeroRue'],
+            $saisie['libelleRue'],
+            $saisie['complementAdresse'] === '' ? null : $saisie['complementAdresse'],
+            $saisie['codePostal'],
+            $saisie['ville']
+        );
+
+        $categories = [];
+        foreach($post['categories'] as $nomCategorie){
+            $categorie = new Categorie(null, $nomCategorie);
+            $categories[] = $categorie;
+        }
+
+        $probleme = new Probleme(
+            null,
+            $saisie['titre'],
+            $saisie['description'],
+            new DateTime(),
+            $saisie['type'],
+            "signalé",
+            null,
+            null,
+            $coordonnees,
+            $adresse,
+            $categories           
+        );
+    }
 }
