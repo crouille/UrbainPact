@@ -3,82 +3,141 @@
 {% block title %}Inscription - {{ config.website.title }}{% endblock %}
 
 {% block content %}
-    <main>
-        <h1>Créer un compte</h1>
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8 d-flex flex-column gap-3">
+                <div class="px-1">
+                    <h1 class="titre-compte">Créer un compte</h1>
+                    <p class="m3-text-muted mb-0 mt-2">Les champs marqués * sont obligatoires.</p>
+                </div>
 
-        {% if erreurs is not empty %}
-            <div role="alert">
-                <p>Le compte n'a pas pu être créé :</p>
-                <ul>
-                    {% for erreur in erreurs %}
-                        <li>{{ erreur }}</li>
-                    {% endfor %}
-                </ul>
+                {% if erreurs is not empty %}
+                    <div class="bandeau-erreur" role="alert">
+                        <span class="material-symbols-rounded icone-pleine" aria-hidden="true">error</span>
+                        <div>
+                            <p class="fw-semibold mb-0">Le compte n'a pas pu être créé :</p>
+                            <ul>
+                                {% for erreur in erreurs %}
+                                    <li>{{ erreur }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <form action="index.php?controleur=utilisateur&amp;methode=traiterInscription" method="post"
+                      class="panneau-m3 p-3 d-flex flex-column gap-3">
+
+                    <fieldset class="carte-blanche p-4 d-flex flex-column gap-4">
+                        <legend class="titre-fieldset">Identité</legend>
+                        <div class="grille-deux">
+                            <div class="champ-m3">
+                                <label class="etiquette" for="prenom">Prénom *</label>
+                                <input type="text" name="prenom" id="prenom" value="{{ saisie.prenom|default('') }}"
+                                       required maxlength="100" autocomplete="given-name">
+                            </div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="nom">Nom *</label>
+                                <input type="text" name="nom" id="nom" value="{{ saisie.nom|default('') }}"
+                                       required maxlength="100" autocomplete="family-name">
+                            </div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="dateNaissance">Date de naissance *</label>
+                                <input type="date" name="dateNaissance" id="dateNaissance" value="{{ saisie.dateNaissance|default('') }}"
+                                       required min="1900-01-01" max="{{ 'now'|date('Y-m-d') }}" autocomplete="bday">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="carte-blanche p-4 d-flex flex-column gap-4">
+                        <legend class="titre-fieldset">Adresse</legend>
+                        <div class="grille-adresse">
+                            <div class="champ-m3">
+                                <label class="etiquette" for="numeroRue">Numéro</label>
+                                <input type="text" name="numeroRue" id="numeroRue" value="{{ saisie.numeroRue|default('') }}"
+                                       inputmode="numeric" pattern="[1-9]\d{0,4}" title="Un nombre de 1 à 99999 (facultatif)">
+                            </div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="libelleRue">Rue *</label>
+                                <input type="text" name="libelleRue" id="libelleRue" value="{{ saisie.libelleRue|default('') }}"
+                                       required maxlength="100" placeholder="Rue de la République">
+                            </div>
+                            <div class="pleine-largeur">
+                                <div class="champ-m3">
+                                    <label class="etiquette" for="complementAdresse">Complément</label>
+                                    <input type="text" name="complementAdresse" id="complementAdresse" value="{{ saisie.complementAdresse|default('') }}"
+                                           maxlength="100" placeholder="Bâtiment, étage..." aria-describedby="aide-complement">
+                                </div>
+                                <p class="aide-champ" id="aide-complement">Facultatif</p>
+                            </div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="codePostal">Code postal *</label>
+                                <input type="text" name="codePostal" id="codePostal" value="{{ saisie.codePostal|default('') }}"
+                                       required inputmode="numeric" pattern="\d{5}" title="5 chiffres, par exemple 69001" autocomplete="postal-code">
+                            </div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="ville">Ville *</label>
+                                <input type="text" name="ville" id="ville" value="{{ saisie.ville|default('') }}"
+                                       required maxlength="100" autocomplete="address-level2">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="carte-blanche p-4 d-flex flex-column gap-4">
+                        <legend class="titre-fieldset">Connexion</legend>
+                        <div class="champ-m3">
+                            <label class="etiquette" for="email">Adresse e-mail *</label>
+                            <input type="email" name="email" id="email" value="{{ saisie.email|default('') }}"
+                                   required maxlength="100" placeholder="prenom.nom@exemple.fr" autocomplete="email">
+                        </div>
+
+                        <div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="mot_de_passe">Mot de passe *</label>
+                                <input type="password" name="mot_de_passe" id="mot_de_passe" required minlength="12" maxlength="72"
+                                       pattern="(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)(?=.*[^\p{L}\p{N}])[^\p{Cc}]{12,72}"
+                                       aria-describedby="aide-mot-de-passe" autocomplete="new-password">
+                                <button type="button" class="bouton-oeil" data-oeil="mot_de_passe" aria-label="Afficher le mot de passe">
+                                    <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
+                                </button>
+                            </div>
+                            {# Remplace le paragraphe d'aide : mêmes règles, cochées pendant la frappe par js/compte.js #}
+                            <ul class="criteres-mdp" id="aide-mot-de-passe" aria-label="Le mot de passe doit contenir">
+                                <li data-critere="longueur"><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>De 12 à 72 caractères</li>
+                                <li data-critere="majuscule"><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Une majuscule</li>
+                                <li data-critere="minuscule"><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Une minuscule</li>
+                                <li data-critere="chiffre"><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Un chiffre</li>
+                                <li data-critere="special"><span class="material-symbols-rounded" aria-hidden="true">radio_button_unchecked</span>Un caractère spécial</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="confirmation">Confirmer le mot de passe *</label>
+                                <input type="password" name="confirmation" id="confirmation" required autocomplete="new-password">
+                                <button type="button" class="bouton-oeil" data-oeil="confirmation" aria-label="Afficher le mot de passe">
+                                    <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
+                                </button>
+                            </div>
+                            <p class="accord-mdp" id="accord-mdp" aria-live="polite" hidden></p>
+                        </div>
+                    </fieldset>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-2 pb-1">
+                        <p class="m3-text-muted mb-0">
+                            Déjà un compte ?
+                            <a class="fw-semibold" href="index.php?controleur=utilisateur&amp;methode=afficherConnexion">Se connecter</a>
+                        </p>
+                        <button type="submit" class="btn btn-primary btn-avec-icone">
+                            <span class="material-symbols-rounded" aria-hidden="true">person_add</span>Créer mon compte
+                        </button>
+                    </div>
+                </form>
             </div>
-        {% endif %}
-
-        <form action="index.php?controleur=utilisateur&methode=traiterInscription" method="post">
-            <fieldset>
-                <legend>Identité</legend>
-
-                <label for="prenom">Prénom :</label>
-                <input type="text" name="prenom" id="prenom" value="{{ saisie.prenom|default('') }}"
-                       required maxlength="100" autocomplete="given-name">
-                <br>
-                <label for="nom">Nom :</label>
-                <input type="text" name="nom" id="nom" value="{{ saisie.nom|default('') }}"
-                       required maxlength="100" autocomplete="family-name">
-                <br>
-                <label for="dateNaissance">Date de naissance :</label>
-                <input type="date" name="dateNaissance" id="dateNaissance" value="{{ saisie.dateNaissance|default('') }}"
-                       required min="1900-01-01" max="{{ 'now'|date('Y-m-d') }}" autocomplete="bday">
-            </fieldset>
-
-            <fieldset>
-                <legend>Adresse</legend>
-
-                <label for="numeroRue">Numéro :</label>
-                <input type="text" name="numeroRue" id="numeroRue" value="{{ saisie.numeroRue|default('') }}"
-                       inputmode="numeric" pattern="[1-9]\d{0,4}" title="Un nombre de 1 à 99999 (facultatif)">
-                <br>
-                <label for="libelleRue">Rue :</label>
-                <input type="text" name="libelleRue" id="libelleRue" value="{{ saisie.libelleRue|default('') }}"
-                       required maxlength="100" placeholder="Rue de la République">
-                <br>
-                <label for="complementAdresse">Complément (facultatif) :</label>
-                <input type="text" name="complementAdresse" id="complementAdresse" value="{{ saisie.complementAdresse|default('') }}"
-                       maxlength="100" placeholder="Bâtiment, étage...">
-                <br>
-                <label for="codePostal">Code postal :</label>
-                <input type="text" name="codePostal" id="codePostal" value="{{ saisie.codePostal|default('') }}"
-                       required inputmode="numeric" pattern="\d{5}" title="5 chiffres, par exemple 69001" autocomplete="postal-code">
-                <br>
-                <label for="ville">Ville :</label>
-                <input type="text" name="ville" id="ville" value="{{ saisie.ville|default('') }}"
-                       required maxlength="100" autocomplete="address-level2">
-            </fieldset>
-
-            <fieldset>
-                <legend>Connexion</legend>
-
-                <label for="email">Adresse e-mail :</label>
-                <input type="email" name="email" id="email" value="{{ saisie.email|default('') }}"
-                       required maxlength="100" placeholder="prenom.nom@exemple.fr" autocomplete="email">
-                <br>
-                <label for="mot_de_passe">Mot de passe :</label>
-                <input type="password" name="mot_de_passe" id="mot_de_passe" required minlength="12" maxlength="72"
-                       pattern="(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\d)(?=.*[^\p{L}\p{N}])[^\p{Cc}]{12,72}"
-                       aria-describedby="aide-mot-de-passe" autocomplete="new-password">
-                <p id="aide-mot-de-passe">
-                    De 12 à 72 caractères, avec une majuscule, une minuscule, un chiffre et un caractère spécial.
-                </p>
-                <label for="confirmation">Confirmer le mot de passe :</label>
-                <input type="password" name="confirmation" id="confirmation" required autocomplete="new-password">
-            </fieldset>
-
-            <input type="submit" value="Créer mon compte">
-        </form>
-
-        <p>Déjà un compte ? <a href="index.php?controleur=utilisateur&methode=afficherConnexion">Se connecter</a></p>
+        </div>
     </main>
+{% endblock %}
+
+{% block script %}
+    <script src="js/compte.js"></script>
 {% endblock %}
