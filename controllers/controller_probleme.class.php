@@ -165,5 +165,10 @@ class ControllerProbleme extends Controller
             $adresse,
             $categories           
         );
+
+        $manager = new ProblemeDAO($this->getPdo());
+        $manager->enregistrerProbleme($probleme);
+
+        header('Location: index.php?controleur=probleme&methode=lister');
     }
 }

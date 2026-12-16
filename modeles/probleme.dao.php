@@ -122,4 +122,29 @@ class ProblemeDAO
         }
         return $problemes;
     }
+
+    public function enregistrerProbleme(?Probleme $probleme): void
+    {
+        $prefixe = Config::get('database')['prefixe'];
+        $coordonnees = $probleme->getCoordonnees();
+        $adresse = $probleme->getAdresse();
+        $categories = $probleme->getCategories();
+        $medias = $probleme->getMedias();
+
+        $this->pdo->beginTransaction();
+        
+        $sql="INSERT INTO " . $prefixe . "adresse (numerorue, libellerue, complementadresse, codepostal, ville)
+              VALUES (:numerorue, :libellerue, :complementadresse, :codepostal, :ville";
+        
+        $sql="INSERT INTO " . $prefixe . "coordonnees (latitude, longitude, idadresse)
+              VALUES (:latitude, :longitude, :idadresse)";
+
+        $sql="INSERT INTO " . $prefixe . "categorie (libelle) VALUES (:libelle)";
+
+        $sql="INSERT INTO " . $prefixe . "probleme (type, titre, dateheure, etat, description, idcoordonnees)
+              VALUES (:type, :titre, :dateheure, :etat, :description, :idcoordonnees)";
+        
+        $sql="INSERT INTO " . $prefixe . "media (type, url, idprobleme)
+              VALUES (:type, :url, :idprobleme)";
+    }
 }
