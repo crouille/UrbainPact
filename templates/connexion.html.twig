@@ -3,24 +3,67 @@
 {% block title %}Connexion - {{ config.website.title }}{% endblock %}
 
 {% block content %}
-    <main>
-        {% if erreur %}
-            <p role="alert">{{ erreur }}</p>
-        {% endif %}
+    <main class="container py-5">
+        <div class="row align-items-center justify-content-center g-5">
+            <div class="col-lg-5 d-none d-lg-flex flex-column align-items-center gap-4 text-center">
+                <div class="m3-hero-logo-card">
+                    <img src="images/logo-urbainpact.png" alt="Logo {{ config.website.title }}">
+                </div>
+                <p class="m3-hero-subtitle mb-0">Signalez, Proposez,<br>Améliorez</p>
+            </div>
 
-        {% if inscriptionReussie %}
-            <p role="status">Votre compte a été créé. Vous pouvez vous connecter.</p>
-        {% endif %}
+            <div class="col-md-8 col-lg-6 col-xl-5">
+                <div class="panneau-m3 p-3">
+                    <section class="carte-blanche p-4 p-md-5 d-flex flex-column gap-4" aria-labelledby="titre-connexion">
+                        <div>
+                            <h1 class="titre-compte" id="titre-connexion">Connexion</h1>
+                            <p class="m3-text-muted mb-0 mt-2">Connectez-vous pour signaler un problème, proposer une idée et voter.</p>
+                        </div>
 
-        <form action="index.php?controleur=utilisateur&methode=traiterConnexion" method="post">
-            <label for="email">Votre adresse e-mail :</label>
-            <input type="email" name="email" id="email" value="{{ email }}" required>
-            <br>
-            <label for="mot_de_passe">Votre mot de passe :</label>
-            <input type="password" name="mot_de_passe" id="mot_de_passe" required>
-            <br>
-            <input type="submit" value="Connexion">
-        </form>
-        <p>Pas encore de compte ? <a href="index.php?controleur=utilisateur&methode=afficherInscription">Créer un compte</a></p>
+                        {% if erreur %}
+                            <div class="bandeau-erreur" role="alert">
+                                <span class="material-symbols-rounded icone-pleine" aria-hidden="true">error</span>
+                                <p class="mb-0">{{ erreur }}</p>
+                            </div>
+                        {% endif %}
+
+                        {% if inscriptionReussie %}
+                            <div class="bandeau-succes" role="status">
+                                <span class="material-symbols-rounded icone-pleine" aria-hidden="true">check_circle</span>
+                                <p class="mb-0">Votre compte a été créé. Vous pouvez vous connecter.</p>
+                            </div>
+                        {% endif %}
+
+                        <form action="index.php?controleur=utilisateur&amp;methode=traiterConnexion" method="post" class="d-flex flex-column gap-4">
+                            <div class="champ-m3">
+                                <label class="etiquette" for="email">Votre adresse e-mail</label>
+                                <input type="email" name="email" id="email" value="{{ email }}" required
+                                       autocomplete="email" placeholder="prenom.nom@exemple.fr">
+                            </div>
+                            <div class="champ-m3">
+                                <label class="etiquette" for="mot_de_passe">Votre mot de passe</label>
+                                <input type="password" name="mot_de_passe" id="mot_de_passe" required autocomplete="current-password">
+                                <button type="button" class="bouton-oeil" data-oeil="mot_de_passe" aria-label="Afficher le mot de passe">
+                                    <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
+                                </button>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-connexion">
+                                <span class="material-symbols-rounded" aria-hidden="true">login</span>Connexion
+                            </button>
+                        </form>
+
+                        <hr class="my-0">
+                        <p class="text-center m3-text-muted mb-0">
+                            Pas encore de compte ?
+                            <a class="fw-semibold" href="index.php?controleur=utilisateur&amp;methode=afficherInscription">Créer un compte</a>
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </div>
     </main>
+{% endblock %}
+
+{% block script %}
+    <script src="js/compte.js"></script>
 {% endblock %}

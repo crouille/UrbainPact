@@ -267,3 +267,87 @@ body {
 
   &:hover { color: var(--m3-primary); text-decoration: underline; }
 }
+
+// ---------- Pages de compte (connexion) ----------
+:root {
+  --m3-error: #BA1A1A;
+  --m3-error-container: #FFDAD6;
+  --m3-on-error-container: #93000A;
+}
+
+.panneau-m3 { border-radius: 28px; background-color: var(--m3-surface-container-high); }
+.carte-blanche { border-radius: 24px; background-color: var(--m3-surface-carte); }
+
+.titre-compte {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2rem, 2vw + 1.25rem, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+// Champ M3 « outlined » : le libellé est posé sur la bordure
+.champ-m3 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 8px 0 16px;
+  border: 1px solid var(--m3-outline);
+  border-radius: 12px;
+  background-color: var(--m3-surface-carte);
+
+  .etiquette {
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    padding: 0 4px;
+    background-color: var(--m3-surface-carte);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--m3-on-surface-variant);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    color: var(--m3-on-surface);
+  }
+
+  // Le focus se voit sur tout le champ, pas seulement sur l'input
+  &:focus-within {
+    border-color: var(--m3-primary);
+    box-shadow: inset 0 0 0 1px var(--m3-primary);
+
+    .etiquette { color: var(--m3-primary); }
+  }
+}
+
+.bouton-oeil {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--m3-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover { background-color: var(--m3-survol); }
+}
+
+.bandeau-erreur,
+.bandeau-succes { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border-radius: 20px; }
+.bandeau-erreur { background-color: var(--m3-error-container); color: var(--m3-on-error-container); }
+.bandeau-succes { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+
+.btn-connexion { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
