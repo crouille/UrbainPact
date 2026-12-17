@@ -40,7 +40,7 @@ class ControllerProbleme extends Controller
             'problemes' => $problemes
         ));
     }
-    
+
     /**
      * @brief Affiche la page d'accueil du site.
      *
@@ -54,12 +54,12 @@ class ControllerProbleme extends Controller
     {
         $manager = new ProblemeDAO($this->getPdo());
         $problemes = $manager->findAllWithDetail();
-        
+
         // les 3 variables envoyés a la page d'accueil
         $nbSignalements = 0;
         $nbResolus = 0;
         $nbIdees = 0;
-        
+
         foreach ($problemes as $probleme) {
             if ($probleme->getType()) {
                 $nbSignalements++;
@@ -80,9 +80,22 @@ class ControllerProbleme extends Controller
             'nbIdees' => $nbIdees,
             'menu' => 'accueil'
         ));
-    } 
+    }
 
     public function backoffice(): void
+    {
+        $this->verifierAccesBackoffice();
+        $filtres = $this->lireFiltresBackoffice();
+
+        $manager = new ProblemeDAO($this->getPdo());
+        $tousLesProblemes = $manager->findAllWithDetail();
+        $donnees = $this->preparerDonneesBackoffice($tousLesProblemes, $filtres);
+
+        $template = $this->getTwig()->load('backoffice.html.twig');
+        echo $template->render($donnees);
+    }
+
+    private function verifierAccesBackoffice(): void
     {
         if (!isset($_SESSION['utilisateur'])) {
             header('Location: index.php?controleur=utilisateur&methode=afficherConnexion');
@@ -93,25 +106,34 @@ class ControllerProbleme extends Controller
             header('Location: index.php');
             exit;
         }
+    }
 
-        $filtreType = 'signalements';
+    private function lireFiltresBackoffice(): array
+    {
+        $type = 'signalements';
         if (isset($_GET['type']) && ($_GET['type'] === 'signalements' || $_GET['type'] === 'idees' || $_GET['type'] === 'tous')) {
-            $filtreType = $_GET['type'];
+            $type = $_GET['type'];
         }
 
-        $filtreEtat = 'a_traiter';
+        $etat = 'a_traiter';
         if (isset($_GET['etat']) && ($_GET['etat'] === 'a_traiter' || $_GET['etat'] === 'signalé' || $_GET['etat'] === 'en cours' || $_GET['etat'] === 'résolu' || $_GET['etat'] === 'tous')) {
-            $filtreEtat = $_GET['etat'];
+            $etat = $_GET['etat'];
         }
 
-        $filtreCategorie = '';
+        $categorie = '';
         if (isset($_GET['categorie']) && is_string($_GET['categorie'])) {
-            $filtreCategorie = $_GET['categorie'];
+            $categorie = $_GET['categorie'];
         }
 
-        $manager = new ProblemeDAO($this->getPdo());
-        $tousLesProblemes = $manager->findAllWithDetail();
+        return array(
+            'type' => $type,
+            'etat' => $etat,
+            'categorie' => $categorie
+        );
+    }
 
+    private function preparerDonneesBackoffice(array $tousLesProblemes, array $filtres): array
+    {
         $nbSignalementsMenu = 0;
         $nbIdeesMenu = 0;
         $nbATraiter = 0;
@@ -138,14 +160,13 @@ class ControllerProbleme extends Controller
             }
 
             $bonType = false;
-            if ($filtreType === 'tous') {
+            if ($filtres['type'] === 'tous') {
                 $bonType = true;
-            } elseif ($filtreType === 'signalements' && $probleme->getType()) {
+            } elseif ($filtres['type'] === 'signalements' && $probleme->getType()) {
                 $bonType = true;
-            } elseif ($filtreType === 'idees' && !$probleme->getType()) {
+            } elseif ($filtres['type'] === 'idees' && !$probleme->getType()) {
                 $bonType = true;
             }
-
             if (!$bonType) {
                 continue;
             }
@@ -162,28 +183,26 @@ class ControllerProbleme extends Controller
             }
 
             $bonEtat = false;
-            if ($filtreEtat === 'tous') {
+            if ($filtres['etat'] === 'tous') {
                 $bonEtat = true;
-            } elseif ($filtreEtat === 'a_traiter' && ($etat === 'signalé' || $etat === 'en cours')) {
+            } elseif ($filtres['etat'] === 'a_traiter' && ($etat === 'signalé' || $etat === 'en cours')) {
                 $bonEtat = true;
-            } elseif ($etat === $filtreEtat) {
+            } elseif ($etat === $filtres['etat']) {
                 $bonEtat = true;
             }
-
             if (!$bonEtat) {
                 continue;
             }
 
-            $bonneCategorie = ($filtreCategorie === '');
+            $bonneCategorie = ($filtres['categorie'] === '');
             if (!$bonneCategorie && $probleme->getCategories() !== null) {
                 foreach ($probleme->getCategories() as $categorie) {
-                    if ($categorie->getLibelle() === $filtreCategorie) {
+                    if ($categorie->getLibelle() === $filtres['categorie']) {
                         $bonneCategorie = true;
                         break;
                     }
                 }
             }
-
             if ($bonneCategorie) {
                 $problemesFiltres[] = $probleme;
             }
@@ -191,8 +210,7 @@ class ControllerProbleme extends Controller
 
         sort($categories);
 
-        $template = $this->getTwig()->load('backoffice.html.twig');
-        echo $template->render(array(
+        return array(
             'problemes' => $problemesFiltres,
             'nbSignalementsMenu' => $nbSignalementsMenu,
             'nbIdeesMenu' => $nbIdeesMenu,
@@ -201,10 +219,10 @@ class ControllerProbleme extends Controller
             'nbEnCours' => $nbEnCours,
             'nbResolus' => $nbResolus,
             'categories' => $categories,
-            'filtreType' => $filtreType,
-            'filtreEtat' => $filtreEtat,
-            'filtreCategorie' => $filtreCategorie,
+            'filtreType' => $filtres['type'],
+            'filtreEtat' => $filtres['etat'],
+            'filtreCategorie' => $filtres['categorie'],
             'menu' => 'backoffice'
-        ));
+        );
     }
 }
