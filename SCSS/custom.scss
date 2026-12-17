@@ -135,6 +135,14 @@ body {
 
 .btn-tonal-tertiaire:hover { color: var(--m3-on-tertiary-container); filter: brightness(0.96); }
 
+.btn-texte-m3 {
+  @extend .btn-tonal-tertiaire;
+  background: transparent;
+  color: var(--m3-on-surface-variant);
+}
+
+.btn-texte-m3:hover { color: var(--m3-on-surface); background: var(--m3-survol); filter: none; }
+
 .btn-primary {
   --bs-btn-bg: var(--m3-primary);
   --bs-btn-border-color: var(--m3-primary);
