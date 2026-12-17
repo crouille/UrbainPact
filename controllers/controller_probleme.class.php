@@ -40,7 +40,7 @@ class ControllerProbleme extends Controller
             'problemes' => $problemes
         ));
     }
-    
+
     /**
      * @brief Affiche la page d'accueil du site.
      *
@@ -54,12 +54,12 @@ class ControllerProbleme extends Controller
     {
         $manager = new ProblemeDAO($this->getPdo());
         $problemes = $manager->findAllWithDetail();
-        
+
         // les 3 variables envoyés a la page d'accueil
         $nbSignalements = 0;
         $nbResolus = 0;
         $nbIdees = 0;
-        
+
         foreach ($problemes as $probleme) {
             if ($probleme->getType()) {
                 $nbSignalements++;
@@ -80,5 +80,149 @@ class ControllerProbleme extends Controller
             'nbIdees' => $nbIdees,
             'menu' => 'accueil'
         ));
-    } 
+    }
+
+    public function backoffice(): void
+    {
+        $this->verifierAccesBackoffice();
+        $filtres = $this->lireFiltresBackoffice();
+
+        $manager = new ProblemeDAO($this->getPdo());
+        $tousLesProblemes = $manager->findAllWithDetail();
+        $donnees = $this->preparerDonneesBackoffice($tousLesProblemes, $filtres);
+
+        $template = $this->getTwig()->load('backoffice.html.twig');
+        echo $template->render($donnees);
+    }
+
+    private function verifierAccesBackoffice(): void
+    {
+        if (!isset($_SESSION['utilisateur'])) {
+            header('Location: index.php?controleur=utilisateur&methode=afficherConnexion');
+            exit;
+        }
+
+        if (!isset($_SESSION['utilisateur']['role']) || ($_SESSION['utilisateur']['role'] !== 'admin' && $_SESSION['utilisateur']['role'] !== 'agent')) {
+            header('Location: index.php');
+            exit;
+        }
+    }
+
+    private function lireFiltresBackoffice(): array
+    {
+        $type = 'signalements';
+        if (isset($_GET['type']) && ($_GET['type'] === 'signalements' || $_GET['type'] === 'idees' || $_GET['type'] === 'tous')) {
+            $type = $_GET['type'];
+        }
+
+        $etat = 'a_traiter';
+        if (isset($_GET['etat']) && ($_GET['etat'] === 'a_traiter' || $_GET['etat'] === 'signalé' || $_GET['etat'] === 'en cours' || $_GET['etat'] === 'résolu' || $_GET['etat'] === 'tous')) {
+            $etat = $_GET['etat'];
+        }
+
+        $categorie = '';
+        if (isset($_GET['categorie']) && is_string($_GET['categorie'])) {
+            $categorie = $_GET['categorie'];
+        }
+
+        return array(
+            'type' => $type,
+            'etat' => $etat,
+            'categorie' => $categorie
+        );
+    }
+
+    private function preparerDonneesBackoffice(array $tousLesProblemes, array $filtres): array
+    {
+        $nbSignalementsMenu = 0;
+        $nbIdeesMenu = 0;
+        $nbATraiter = 0;
+        $nbSignales = 0;
+        $nbEnCours = 0;
+        $nbResolus = 0;
+        $categories = array();
+        $problemesFiltres = array();
+
+        foreach ($tousLesProblemes as $probleme) {
+            if ($probleme->getType()) {
+                $nbSignalementsMenu++;
+            } else {
+                $nbIdeesMenu++;
+            }
+
+            if ($probleme->getCategories() !== null) {
+                foreach ($probleme->getCategories() as $categorie) {
+                    $libelle = $categorie->getLibelle();
+                    if ($libelle !== null && !in_array($libelle, $categories, true)) {
+                        $categories[] = $libelle;
+                    }
+                }
+            }
+
+            $bonType = false;
+            if ($filtres['type'] === 'tous') {
+                $bonType = true;
+            } elseif ($filtres['type'] === 'signalements' && $probleme->getType()) {
+                $bonType = true;
+            } elseif ($filtres['type'] === 'idees' && !$probleme->getType()) {
+                $bonType = true;
+            }
+            if (!$bonType) {
+                continue;
+            }
+
+            $etat = $probleme->getEtat();
+            if ($etat === 'signalé') {
+                $nbSignales++;
+                $nbATraiter++;
+            } elseif ($etat === 'en cours') {
+                $nbEnCours++;
+                $nbATraiter++;
+            } elseif ($etat === 'résolu') {
+                $nbResolus++;
+            }
+
+            $bonEtat = false;
+            if ($filtres['etat'] === 'tous') {
+                $bonEtat = true;
+            } elseif ($filtres['etat'] === 'a_traiter' && ($etat === 'signalé' || $etat === 'en cours')) {
+                $bonEtat = true;
+            } elseif ($etat === $filtres['etat']) {
+                $bonEtat = true;
+            }
+            if (!$bonEtat) {
+                continue;
+            }
+
+            $bonneCategorie = ($filtres['categorie'] === '');
+            if (!$bonneCategorie && $probleme->getCategories() !== null) {
+                foreach ($probleme->getCategories() as $categorie) {
+                    if ($categorie->getLibelle() === $filtres['categorie']) {
+                        $bonneCategorie = true;
+                        break;
+                    }
+                }
+            }
+            if ($bonneCategorie) {
+                $problemesFiltres[] = $probleme;
+            }
+        }
+
+        sort($categories);
+
+        return array(
+            'problemes' => $problemesFiltres,
+            'nbSignalementsMenu' => $nbSignalementsMenu,
+            'nbIdeesMenu' => $nbIdeesMenu,
+            'nbATraiter' => $nbATraiter,
+            'nbSignales' => $nbSignales,
+            'nbEnCours' => $nbEnCours,
+            'nbResolus' => $nbResolus,
+            'categories' => $categories,
+            'filtreType' => $filtres['type'],
+            'filtreEtat' => $filtres['etat'],
+            'filtreCategorie' => $filtres['categorie'],
+            'menu' => 'backoffice'
+        );
+    }
 }
