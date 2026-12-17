@@ -5,7 +5,7 @@ class Equipe {
     private ?int $id;
     private ?string $nom;
 
-    public function __contrust(?int $id, ?string $nom) {
+    public function __contrust(?int $id = null, ?string $nom = null) {
         $this->id = $id;
         $this->nom = $nom;
     }
