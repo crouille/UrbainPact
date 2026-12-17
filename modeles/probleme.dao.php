@@ -130,17 +130,6 @@ class ProblemeDAO
         $adresse = $probleme->getAdresse();
         $categories = $probleme->getCategories();
 
-        $idCategories = [];
-        foreach($categories as $categorie){
-            $sql="INSERT INTO " . $prefixe . "categorie (libelle) VALUES (:libelle)";
-            $pdoStatement = $this->pdo->prepare($sql);
-            $pdoStatement->execute([
-                ':libelle' => $categorie->getLibelle()
-            ]);
-            $idCategorie = (int) $this->pdo->lastInsertId();
-            $idCategories[] = $idCategorie;
-        }
-
         $this->pdo->beginTransaction();
         
         $sql="INSERT INTO " . $prefixe . "adresse (numerorue, libellerue, complementadresse, codepostal, ville)
@@ -178,5 +167,33 @@ class ProblemeDAO
             ':idcoordonnees' => $idCoordonnees
         ]);
         $idProbleme = (int) $this->pdo->lastInsertId();
+
+        $idCategories = [];
+        foreach($categories as $categorie){
+            $sql="INSERT INTO " . $prefixe . "categorie (libelle) VALUES (:libelle)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':libelle' => $categorie->getLibelle()
+            ]);
+            $idCategorie = (int) $this->pdo->lastInsertId();
+            $categorie->setIdCategorie($idCategorie);
+            $idCategories[] = $idCategorie;
+        }
+
+        for($i = 0; $i < count($idCategories); $i++){
+            $sql="INSERT INTO " . $prefixe . "rattacher (idprobleme, idcategorie)
+                  VALUES (:idprobleme, :idcategorie)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':idprobleme' => $idProbleme,
+                ':idcategorie' => $idCategories[$i]
+            ]);
+        }
+
+        $this->pdo->commit();
+
+        $adresse->setIdAdresse($idAdresse);
+        $coordonnees->setIdCoordonnees($idCoordonnees);
+        $probleme->setIdProbleme($idProbleme);
     }
 }
