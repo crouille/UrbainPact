@@ -129,22 +129,54 @@ class ProblemeDAO
         $coordonnees = $probleme->getCoordonnees();
         $adresse = $probleme->getAdresse();
         $categories = $probleme->getCategories();
-        $medias = $probleme->getMedias();
+
+        $idCategories = [];
+        foreach($categories as $categorie){
+            $sql="INSERT INTO " . $prefixe . "categorie (libelle) VALUES (:libelle)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':libelle' => $categorie->getLibelle()
+            ]);
+            $idCategorie = (int) $this->pdo->lastInsertId();
+            $idCategories[] = $idCategorie;
+        }
 
         $this->pdo->beginTransaction();
         
         $sql="INSERT INTO " . $prefixe . "adresse (numerorue, libellerue, complementadresse, codepostal, ville)
               VALUES (:numerorue, :libellerue, :complementadresse, :codepostal, :ville";
-        
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':numeroRue' => $adresse->getNumeroRue(),
+            ':libelleRue' => $adresse->getLibelleRue(),
+            ':complementAdresse' => $adresse->getComplementAdresse(),
+            ':codePostal' => $adresse->getCodePostal(),
+            ':ville' => $adresse->getVille()
+        ]);
+        $idAdresse = (int) $this->pdo->lastInsertId();
+
+
         $sql="INSERT INTO " . $prefixe . "coordonnees (latitude, longitude, idadresse)
               VALUES (:latitude, :longitude, :idadresse)";
-
-        $sql="INSERT INTO " . $prefixe . "categorie (libelle) VALUES (:libelle)";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':latitude' => $coordonnees->getLatitude(),
+            ':longitude' => $coordonnees->getLongitude(),
+            ':idadresse' => $idAdresse
+        ]);
+        $idCoordonnees = (int) $this->pdo->lastInsertId();
 
         $sql="INSERT INTO " . $prefixe . "probleme (type, titre, dateheure, etat, description, idcoordonnees)
               VALUES (:type, :titre, :dateheure, :etat, :description, :idcoordonnees)";
-        
-        $sql="INSERT INTO " . $prefixe . "media (type, url, idprobleme)
-              VALUES (:type, :url, :idprobleme)";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':type' => $probleme->getType(),
+            ':titre' => $probleme->getTitre(),
+            ':dateheure' => $probleme->getDateHeure(),
+            ':etat' => $probleme->getEtat(),
+            ':description' => $probleme->getDescription(),
+            ':idcoordonnees' => $idCoordonnees
+        ]);
+        $idProbleme = (int) $this->pdo->lastInsertId();
     }
 }

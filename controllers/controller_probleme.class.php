@@ -147,8 +147,8 @@ class ControllerProbleme extends Controller
         );
 
         $categories = [];
-        foreach($post['categories'] as $nomCategorie){
-            $categorie = new Categorie(null, $nomCategorie);
+        foreach($post['categories'] as $libelleCategorie){
+            $categorie = new Categorie(null, $libelleCategorie);
             $categories[] = $categorie;
         }
 
