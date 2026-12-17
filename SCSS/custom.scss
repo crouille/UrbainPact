@@ -49,8 +49,8 @@ $card-border-radius: 1.5rem;
   --m3-surface-carte: var(--m3-surface-container-lowest);
   --m3-cta-bg: #296A48;
   --m3-cta-fg: #FFFFFF;
-  --m3-badge-neutral-bg: #E4EAE3;
-  --m3-badge-neutral-fg: #404942;
+  --m3-badge-encours-bg: #FFDEAC;
+  --m3-badge-encours-fg: #271900;
   --m3-survol: rgba(23, 29, 25, 0.08);
 }
 
@@ -216,8 +216,6 @@ body {
   justify-content: center;
 
   &--green { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
-  &--sage { background-color: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
-  &--blue { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
 }
 
 .m3-badge {
@@ -228,9 +226,9 @@ body {
   font-weight: 600;
   text-align: center;
 
-  &--signale { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
-  &--encours { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
-  &--resolu { background-color: var(--m3-badge-neutral-bg); color: var(--m3-badge-neutral-fg); }
+  &--signale { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
+  &--encours { background-color: var(--m3-badge-encours-bg); color: var(--m3-badge-encours-fg); }
+  &--resolu { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
 }
 
 .m3-stats-band { background-color: var(--m3-secondary-container); }
