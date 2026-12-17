@@ -82,9 +82,9 @@ class ControllerProbleme extends Controller
         ));
     }
 
-    public function afficherFormulaireIdee(array $erreurs = [], array $saisie = []): void
+    public function afficherFormulaireProbleme(array $erreurs = [], array $saisie = []): void
     {
-        $type = 0;
+        $type = 1;
         $template = $this->getTwig()->load('probleme_formulaire.html.twig');
         echo $template->render([
             'type' => $type,
@@ -94,9 +94,9 @@ class ControllerProbleme extends Controller
         ]);
     }
 
-    public function afficherFormulaireProbleme(array $erreurs = [], array $saisie = []): void
+    public function afficherFormulaireIdee(array $erreurs = [], array $saisie = []): void
     {
-        $type = 1;
+        $type = 0;
         $template = $this->getTwig()->load('idee_formulaire.html.twig');
         echo $template->render([
             'type' => $type,
