@@ -1,0 +1,137 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Back-office - {{ config.website.title }}{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="node_modules/datatables.net-bs5/css/dataTables.bootstrap5.css">
+{% endblock %}
+
+{% block content %}
+    <div>
+        <nav aria-label="Back office de la mairie">
+            <p>Gestion</p>
+            <ul>
+                <li>
+                    <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type=signalements">
+                        Signalements ({{ nbSignalementsMenu }})
+                    </a>
+                </li>
+                <li>
+                    <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type=idees">
+                        Idées ({{ nbIdeesMenu }})
+                    </a>
+                </li>
+                <li><a href="#">Modération</a></li>
+                <li><a href="#">Équipes et agents</a></li>
+                <li><a href="#">Catégories</a></li>
+            </ul>
+
+            {% if utilisateurConnecte %}
+                <p>{{ utilisateurConnecte.prenom }} {{ utilisateurConnecte.nom }} ({{ utilisateurConnecte.role }})</p>
+                <a href="index.php?controleur=utilisateur&amp;methode=deconnecter">Se déconnecter</a>
+            {% endif %}
+
+            <a href="index.php">Voir le site public</a>
+        </nav>
+
+        <main>
+            <h1>
+                {% if filtreType == 'signalements' %}
+                    Signalements
+                {% elseif filtreType == 'idees' %}
+                    Idées
+                {% else %}
+                    Signalements et idées
+                {% endif %}
+            </h1>
+            <p>{{ nbSignales }} signalés · {{ nbEnCours }} en cours · {{ nbResolus }} résolus</p>
+
+            <div role="group" aria-label="Filtrer par état">
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=a_traiter&amp;categorie={{ filtreCategorie|url_encode }}">
+                    À traiter ({{ nbATraiter }})
+                </a>
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=signal%C3%A9&amp;categorie={{ filtreCategorie|url_encode }}">
+                    Signalés ({{ nbSignales }})
+                </a>
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=en%20cours&amp;categorie={{ filtreCategorie|url_encode }}">
+                    En cours ({{ nbEnCours }})
+                </a>
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=r%C3%A9solu&amp;categorie={{ filtreCategorie|url_encode }}">
+                    Résolus ({{ nbResolus }})
+                </a>
+            </div>
+
+            <form method="get" action="index.php">
+                <input type="hidden" name="controleur" value="probleme">
+                <input type="hidden" name="methode" value="backoffice">
+                <input type="hidden" name="etat" value="{{ filtreEtat }}">
+
+                <label for="filtre-categorie">Catégorie</label>
+                <select id="filtre-categorie" name="categorie">
+                    <option value="">Toutes</option>
+                    {% for categorie in categories %}
+                        <option value="{{ categorie }}" {% if filtreCategorie == categorie %}selected{% endif %}>
+                            {{ categorie }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="filtre-type">Type</label>
+                <select id="filtre-type" name="type">
+                    <option value="signalements" {% if filtreType == 'signalements' %}selected{% endif %}>Signalements</option>
+                    <option value="idees" {% if filtreType == 'idees' %}selected{% endif %}>Idées</option>
+                    <option value="tous" {% if filtreType == 'tous' %}selected{% endif %}>Signalements et idées</option>
+                </select>
+
+                <button type="submit">Filtrer</button>
+            </form>
+
+            <table id="matable">
+                <thead>
+                    <tr>
+                        <th>Problème</th>
+                        <th>Lieu</th>
+                        <th>Date</th>
+                        <th>Soutiens</th>
+                        <th>État</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for probleme in problemes %}
+                        <tr>
+                            <td>
+                                <a href="#">{{ probleme.titre }}</a><br>
+                                <small>
+                                    n° {{ probleme.idProbleme }} ·
+                                    {% for categorie in probleme.categories %}
+                                        {{ categorie.libelle }}{% if not loop.last %}, {% endif %}
+                                    {% else %}
+                                        Non catégorisé
+                                    {% endfor %}
+                                </small>
+                            </td>
+                            <td>
+                                {% if probleme.adresse is not null %}
+                                    {{ probleme.adresse.numeroRue }} {{ probleme.adresse.libelleRue }}, {{ probleme.adresse.ville }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td>{{ probleme.dateHeure|date('d/m/Y') }}</td>
+                            <td>{{ probleme.upvote }}</td>
+                            <td>{{ probleme.etat }}</td>
+                            <td><a href="#">Traiter</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </main>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="node_modules/datatables.net/js/dataTables.js"></script>
+    <script src="node_modules/datatables.net-bs5/js/dataTables.bootstrap5.js"></script>
+    <script src="js/backoffice.js"></script>
+{% endblock %}
