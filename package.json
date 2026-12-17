@@ -1,6 +1,7 @@
 {
   "dependencies": {
-    "bootstrap": "^5.3.8"
+    "bootstrap": "^5.3.8",
+    "datatables.net-bs5": "^3.1.8"
   },
   "scripts": {
     "build-css": "sass SCSS/custom.scss CSS/styles.css"

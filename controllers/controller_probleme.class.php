@@ -81,4 +81,51 @@ class ControllerProbleme extends Controller
             'menu' => 'accueil'
         ));
     } 
+
+    public function backoffice(): void
+    {
+        if (!isset($_SESSION['utilisateur'])) {
+            header('Location: index.php?controleur=utilisateur&methode=afficherConnexion');
+            exit;
+        }
+
+        if (!isset($_SESSION['utilisateur']['role']) || ($_SESSION['utilisateur']['role'] !== 'admin' && $_SESSION['utilisateur']['role'] !== 'agent')) {
+            header('Location: index.php');
+            exit;
+        }
+
+        $manager = new ProblemeDAO($this->getPdo());
+        $problemes = $manager->findAllWithDetail();
+
+        $nbTotal = count($problemes);
+        $nbSignales = 0;
+        $nbEnCours = 0;
+        $nbResolus = 0;
+        $nbIdees = 0;
+
+        foreach ($problemes as $probleme) {
+            if (!$probleme->getType()) {
+                $nbIdees++;
+            }
+
+            if ($probleme->getEtat() === 'signalé') {
+                $nbSignales++;
+            } elseif ($probleme->getEtat() === 'en cours') {
+                $nbEnCours++;
+            } elseif ($probleme->getEtat() === 'résolu') {
+                $nbResolus++;
+            }
+        }
+
+        $template = $this->getTwig()->load('backoffice.html.twig');
+        echo $template->render(array(
+            'problemes' => $problemes,
+            'nbTotal' => $nbTotal,
+            'nbSignales' => $nbSignales,
+            'nbEnCours' => $nbEnCours,
+            'nbResolus' => $nbResolus,
+            'nbIdees' => $nbIdees,
+            'menu' => 'backoffice'
+        ));
+    }
 }
