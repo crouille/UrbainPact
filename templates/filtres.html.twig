@@ -1,0 +1,62 @@
+{# Panneau des filtres de la maquette, à gauche de la liste et de la carte.
+   Variable attendue : methode ('lister' ou 'carte'), pour rester sur la même vue après filtrage. #}
+<aside class="panneau-filtres" aria-labelledby="titre-filtres">
+    <form method="get" action="index.php" id="form-filtres" class="d-flex flex-column gap-3">
+        <input type="hidden" name="controleur" value="probleme">
+        <input type="hidden" name="methode" value="{{ methode }}">
+        {% if menu == 'idees' %}
+            <input type="hidden" name="type" value="idees">
+        {% endif %}
+
+        <div class="d-flex align-items-center gap-1">
+            <h2 id="titre-filtres" class="titre-filtres flex-grow-1">Filtres</h2>
+            <a href="index.php?controleur=probleme&amp;methode={{ methode }}{{ menu == 'idees' ? '&type=idees' : '' }}" class="lien-reinitialiser">Réinitialiser</a>
+        </div>
+
+        <fieldset>
+            <legend class="legende-filtre">État</legend>
+            <div class="d-flex flex-wrap gap-2">
+                {% for etat in etatsPossibles %}
+                    <label class="chip-filtre">
+                        <input type="checkbox" name="etat[]" value="{{ etat }}" class="visually-hidden"{% if etat in filtres.etats %} checked{% endif %}>
+                        <span class="material-symbols-rounded" aria-hidden="true">check</span>{{ etat|capitalize }}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <hr class="separateur-filtres">
+
+        <fieldset>
+            <legend class="legende-filtre">Catégories</legend>
+            <div class="d-flex flex-column gap-1">
+                {% for libelle, nombre in categories %}
+                    <label class="ligne-categorie{% if nombre == 0 %} ligne-categorie--vide{% endif %}">
+                        <input type="checkbox" name="categorie[]" value="{{ libelle }}"{% if libelle in filtres.categories %} checked{% endif %}>
+                        <span class="material-symbols-rounded" aria-hidden="true">{{ icones[libelle]|default('label') }}</span>
+                        <span class="flex-grow-1">{{ libelle }}</span>
+                        <span class="nombre-categorie">{{ nombre }}</span>
+                    </label>
+                {% else %}
+                    <p class="m3-text-muted small mb-0">Aucune catégorie pour le moment.</p>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <hr class="separateur-filtres">
+
+        <div>
+            <label for="filtre-periode" class="legende-filtre d-flex justify-content-between">
+                <span>Période</span><span class="valeur-periode">{{ periodes[filtres.periode] }}</span>
+            </label>
+            <select id="filtre-periode" name="periode" class="form-select">
+                {% for mois, libelle in periodes %}
+                    <option value="{{ mois }}"{% if mois == filtres.periode %} selected{% endif %}>{{ libelle }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {# Caché par js/filtres.js, qui envoie le formulaire dès qu'un filtre change #}
+        <button type="submit" class="btn btn-primary">Appliquer</button>
+    </form>
+</aside>
