@@ -934,3 +934,31 @@ body {
 
 .vote-pour { border-radius: 18px 8px 8px 18px; }
 .vote-contre { border-radius: 8px 18px 18px 8px; }
+
+// ---------- Thème sombre ----------
+// Activé quand <html> porte data-bs-theme="dark" (le bouton JS viendra plus tard).
+// Mêmes noms de variables que le thème clair : seules les valeurs changent.
+[data-bs-theme="dark"] {
+  --m3-primary: #92D5AB;
+  --m3-on-primary: #003920;
+  --m3-primary-container: #075232;
+  --m3-on-primary-container: #ADF2C6;
+  --m3-secondary-container: #374B3E;
+  --m3-on-secondary-container: #D1E8D6;
+  --m3-tertiary-container: #224C58;
+  --m3-on-tertiary-container: #BFE9F8;
+  --m3-surface: #0F1511;
+  --m3-on-surface: #DFE4DD;
+  --m3-on-surface-variant: #C0C9C0;
+  --m3-outline: #8A938B;
+  --m3-outline-variant: #404942;
+  --m3-surface-container-low: #171D19;
+  --m3-surface-container: #1B211D;
+  --m3-surface-container-high: #1B211D;
+  --m3-surface-carte: #262B27;
+  --m3-cta-bg: #92D5AB;
+  --m3-cta-fg: #003920;
+  --m3-badge-encours-bg: #5F4100;
+  --m3-badge-encours-fg: #FFDEAC;
+  --m3-survol: rgba(223, 228, 221, 0.08);
+}
