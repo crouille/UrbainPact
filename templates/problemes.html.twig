@@ -1,73 +1,79 @@
 {% extends 'base_template.html.twig' %}
 
-{% block title %}Problèmes{% endblock %}
+{% block title %}{% if menu == 'idees' %}Boîte à idées{% else %}Signalements{% endif %} - {{ config.website.title }}{% endblock %}
 
 {% block content %}
-    <main>
-        <h1>Problèmes</h1>
+    {# Icône Material de chaque catégorie, comme dans la maquette #}
+    {% set icones = {'Voirie': 'road', 'Éclairage public': 'lightbulb', 'Propreté': 'delete', 'Espaces verts': 'park', 'Mobilier urbain': 'chair', 'Signalisation': 'traffic'} %}
+    {# Classe CSS et icône du badge selon l'état #}
+    {% set etats = {'signalé': ['etat-signale', 'fiber_manual_record'], 'en cours': ['etat-encours', 'autorenew'], 'résolu': ['etat-resolu', 'check_circle']} %}
+
+    <main class="panneau-liste d-flex flex-column gap-3">
+        <div class="px-1">
+            <h1 class="titre-liste">{% if menu == 'idees' %}Boîte à idées{% else %}Signalements{% endif %}</h1>
+            <p class="m3-text-muted mt-1 mb-0">
+                {{ problemes|length }} {% if menu == 'idees' %}idée(s){% else %}signalement(s){% endif %}
+            </p>
+        </div>
         {% include 'bascule_affichage.html.twig' with {vue: 'liste'} %}
+
         {% for probleme in problemes %}
-            <div>
-                <h2>{{ probleme.titre }}</h2>
-                <p>Id : {{ probleme.idProbleme }}</p>
-                <p>Description : {{ probleme.description }}</p>
-                <p>Catégories :
-                    {% for categorie in probleme.categories %}
-                        {{ categorie.libelle }}
-                        {% if not loop.last %}
-                            ,
-                        {% endif %}
+            <article class="carte-probleme d-flex flex-wrap gap-3">
+                {% if probleme.medias|length > 0 %}
+                    {% set media = probleme.medias|first %}
+                    {% if media.type %}
+                        <img src="{{ media.url }}" alt="Photo du problème" class="media-probleme">
                     {% else %}
-                        Non Catégorisé
-                    {% endfor %}
-                </p>
-                <p>Type : 
-                    {% if probleme.type %}
-                        signalement
-                    {% else %}
-                        idée
+                        <div class="media-probleme d-flex align-items-center justify-content-center">
+                            <span class="material-symbols-rounded" aria-hidden="true">videocam</span>
+                        </div>
                     {% endif %}
-                </p>
-                <p>Date : {{ probleme.dateHeure|date('d/m/Y à H:i') }}</p>
-                <p>Upvotes : {{ probleme.upvote }} | Downvotes : {{ probleme.downvote }}</p>
-                <p>État : {{ probleme.etat }}</p>
-                <p>Coordonnées : <br>
-                    Latitude : {{ probleme.coordonnees.latitude }} <br>
-                    Longitude : {{ probleme.coordonnees.longitude }}
-                </p>
-                {% if probleme.adresse.idAdresse is defined %}
-                    <p>Adresse : <br>
-                        Numéro de rue : {{ probleme.adresse.numeroRue }} <br>
-                        Nom de la rue : {{ probleme.adresse.libelleRue }} <br>
-                        {% if probleme.adresse.complementAdresse is defined %}
-                            Complément d'adresse : {{ probleme.adresse.complementAdresse }}<br>
-                        {% endif %}
-                        Code postal : {{ probleme.adresse.codePostal }}<br>
-                        Ville : {{ probleme.adresse.ville }}
                 {% endif %}
-                </p>
-                <p>Chemins médias :</p>
-                <ul>
-                    {% for media in probleme.medias %}
-                        {% if media.type %}
-                            <li>
-                                <img src="{{ media.url }}">
-                            </li>
-                        {% else %}
-                            <li>
-                                <video controls width="640">
-                                    <source src="{{ media.url }}" type="video/mp4">
-                                </video>
-                            </li>
-                        {% endif %}
-                    {% else %}
-                        <li>Aucune photo</li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <hr>
+
+                <div class="corps-probleme d-flex flex-column gap-2">
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <span class="categorie-probleme d-inline-flex align-items-center gap-1">
+                            {% for categorie in probleme.categories %}
+                                <span class="material-symbols-rounded" aria-hidden="true">{{ icones[categorie.libelle]|default('label') }}</span>{{ categorie.libelle }}
+                            {% else %}
+                                <span class="material-symbols-rounded" aria-hidden="true">label</span>Non catégorisé
+                            {% endfor %}
+                        </span>
+                        {% set etat = etats[probleme.etat]|default(['etat-signale', 'fiber_manual_record']) %}
+                        <span class="badge-etat {{ etat[0] }}">
+                            <span class="material-symbols-rounded" aria-hidden="true">{{ etat[1] }}</span>{{ probleme.etat|capitalize }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <h2 class="titre-carte">{{ probleme.titre }}</h2>
+                        <p class="m3-text-muted mt-1 mb-0">{{ probleme.description }}</p>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1">
+                        <div class="infos-probleme d-flex flex-wrap column-gap-3 row-gap-1">
+                            <span class="d-inline-flex align-items-center gap-1">
+                                {% if probleme.adresse.idAdresse is defined %}
+                                    <span class="material-symbols-rounded" aria-hidden="true">location_on</span>{{ probleme.adresse.numeroRue }} {{ probleme.adresse.libelleRue }}, {{ probleme.adresse.ville }}
+                                {% else %}
+                                    <span class="material-symbols-rounded" aria-hidden="true">my_location</span>Position GPS {{ probleme.coordonnees.latitude }}, {{ probleme.coordonnees.longitude }}
+                                {% endif %}
+                            </span>
+                            <span class="d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-rounded" aria-hidden="true">schedule</span>{{ probleme.dateHeure|date('d/m/Y') }}
+                            </span>
+                        </div>
+                        <div class="d-flex gap-1" aria-label="Votes">
+                            <span class="vote vote-pour"><span class="material-symbols-rounded" aria-hidden="true">thumb_up</span>{{ probleme.upvote }}</span>
+                            <span class="vote vote-contre"><span class="material-symbols-rounded" aria-hidden="true">thumb_down</span>{{ probleme.downvote }}</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
         {% else %}
-            <p>Aucun probleme.</p>
+            <div class="carte-probleme text-center p-5">
+                <p class="titre-carte mb-1">{% if menu == 'idees' %}Aucune idée pour le moment{% else %}Aucun signalement pour le moment{% endif %}</p>
+            </div>
         {% endfor %}
     </main>
 {% endblock %}
