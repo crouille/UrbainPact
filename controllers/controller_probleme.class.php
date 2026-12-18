@@ -124,7 +124,7 @@ class ControllerProbleme extends Controller
         }
 
         if(!empty($erreurs)){
-            if($post['type'] = 1){
+            if($post['type'] == 1){
                 $this->afficherFormulaireProbleme($erreurs, $saisie);
             }
             else{
@@ -139,6 +139,7 @@ class ControllerProbleme extends Controller
         );
 
         $adresse = new Adresse(
+            null,
             $saisie['numeroRue'] === '' ? null : (int) $saisie['numeroRue'],
             $saisie['libelleRue'],
             $saisie['complementAdresse'] === '' ? null : $saisie['complementAdresse'],
@@ -157,7 +158,7 @@ class ControllerProbleme extends Controller
             $saisie['titre'],
             $saisie['description'],
             new DateTime(),
-            $saisie['type'],
+            $saisie['type'] === '' ? null : (int) $saisie['type'],
             "signalé",
             null,
             null,
@@ -167,7 +168,11 @@ class ControllerProbleme extends Controller
         );
 
         $manager = new ProblemeDAO($this->getPdo());
-        $manager->enregistrerProbleme($probleme);
+        try {
+            $manager->enregistrerProbleme($probleme);
+        } catch(PDOException $e){
+            throw $e;
+        }
 
         header('Location: index.php?controleur=probleme&methode=lister');
     }
