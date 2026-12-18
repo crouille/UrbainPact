@@ -1,0 +1,186 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Back-office - {{ config.website.title }}{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="node_modules/datatables.net-bs5/css/dataTables.bootstrap5.css">
+{% endblock %}
+
+{% block content %}
+    <div class="bo-layout d-flex flex-column flex-lg-row">
+        <nav class="bo-sidebar d-flex flex-column gap-1 p-3" aria-label="Back office de la mairie">
+            <p class="bo-brand-sub px-3 pt-1 pb-2 mb-0">Back office de la mairie</p>
+
+            <p class="bo-section-label px-3 py-2 mb-0">Gestion</p>
+            <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+                <li>
+                    <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type=signalements"
+                       class="bo-nav-link bo-nav-link--signalements {% if filtreType == 'signalements' %}active{% endif %}">
+                        Signalements
+                        <small class="bo-count">{{ nbSignalementsMenu }}</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type=idees"
+                       class="bo-nav-link bo-nav-link--idees {% if filtreType == 'idees' %}active{% endif %}">
+                        Idées
+                        <small class="bo-count">{{ nbIdeesMenu }}</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="bo-nav-link bo-nav-link--moderation">Modération</a>
+                </li>
+                <li>
+                    <a href="#" class="bo-nav-link bo-nav-link--equipes">Équipes et agents</a>
+                </li>
+                <li>
+                    <a href="#" class="bo-nav-link bo-nav-link--categories">Catégories</a>
+                </li>
+            </ul>
+
+            <div class="flex-grow-1 my-3"></div>
+
+            {% if utilisateurConnecte %}
+                <div class="bo-user-card d-flex align-items-center gap-2 p-2 px-3 mb-2">
+                    <div class="bo-avatar" aria-hidden="true">
+                        {{ utilisateurConnecte.prenom|slice(0, 1)|upper }}{{ utilisateurConnecte.nom|slice(0, 1)|upper }}
+                    </div>
+                    <div class="flex-grow-1 min-w-0">
+                        <p class="mb-0 fw-semibold text-truncate">{{ utilisateurConnecte.prenom }} {{ utilisateurConnecte.nom }}</p>
+                        <p class="mb-0 small m3-text-muted">{{ utilisateurConnecte.role }}</p>
+                    </div>
+                    <a href="index.php?controleur=utilisateur&amp;methode=deconnecter" class="bo-logout-btn" aria-label="Se déconnecter"></a>
+                </div>
+            {% endif %}
+
+            <a href="index.php" class="bo-nav-link bo-nav-link--public bo-nav-footer-link">Voir le site public</a>
+        </nav>
+
+        <main class="bo-main flex-grow-1 min-w-0 d-flex flex-column gap-3">
+            <div>
+                <h1 class="bo-title mb-1">
+                    {% if filtreType == 'signalements' %}
+                        Signalements
+                    {% elseif filtreType == 'idees' %}
+                        Idées
+                    {% else %}
+                        Signalements et idées
+                    {% endif %}
+                </h1>
+                <p class="m3-text-muted mb-0">{{ nbSignales }} signalés · {{ nbEnCours }} en cours · {{ nbResolus }} résolus</p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrer par état">
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=a_traiter&amp;categorie={{ filtreCategorie|url_encode }}"
+                   class="bo-chip {% if filtreEtat == 'a_traiter' %}active{% endif %}">
+                    À traiter <small class="bo-chip-count">{{ nbATraiter }}</small>
+                </a>
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=signal%C3%A9&amp;categorie={{ filtreCategorie|url_encode }}"
+                   class="bo-chip {% if filtreEtat == 'signalé' %}active{% endif %}">
+                    Signalés <small class="bo-chip-count">{{ nbSignales }}</small>
+                </a>
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=en%20cours&amp;categorie={{ filtreCategorie|url_encode }}"
+                   class="bo-chip {% if filtreEtat == 'en cours' %}active{% endif %}">
+                    En cours <small class="bo-chip-count">{{ nbEnCours }}</small>
+                </a>
+                <a href="index.php?controleur=probleme&amp;methode=backoffice&amp;type={{ filtreType }}&amp;etat=r%C3%A9solu&amp;categorie={{ filtreCategorie|url_encode }}"
+                   class="bo-chip {% if filtreEtat == 'résolu' %}active{% endif %}">
+                    Résolus <small class="bo-chip-count">{{ nbResolus }}</small>
+                </a>
+            </div>
+
+            <form method="get" action="index.php" class="d-flex flex-wrap align-items-center gap-3 pt-1">
+                <input type="hidden" name="controleur" value="probleme">
+                <input type="hidden" name="methode" value="backoffice">
+                <input type="hidden" name="etat" value="{{ filtreEtat }}">
+
+                <div class="bo-field">
+                    <label for="filtre-categorie">Catégorie</label>
+                    <select id="filtre-categorie" name="categorie" class="form-select">
+                        <option value="">Toutes</option>
+                        {% for categorie in categories %}
+                            <option value="{{ categorie }}" {% if filtreCategorie == categorie %}selected{% endif %}>
+                                {{ categorie }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="bo-field">
+                    <label for="filtre-type">Type</label>
+                    <select id="filtre-type" name="type" class="form-select">
+                        <option value="signalements" {% if filtreType == 'signalements' %}selected{% endif %}>Signalements</option>
+                        <option value="idees" {% if filtreType == 'idees' %}selected{% endif %}>Idées</option>
+                        <option value="tous" {% if filtreType == 'tous' %}selected{% endif %}>Signalements et idées</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </form>
+
+            <div class="bo-table-card">
+                <div class="table-responsive">
+                    <table id="matable" class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Problème</th>
+                                <th>Lieu</th>
+                                <th>Date</th>
+                                <th class="text-end">Soutiens</th>
+                                <th>État</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for probleme in problemes %}
+                                <tr>
+                                    <td>
+                                        <a href="#" class="bo-row-title {% if not probleme.type %}bo-row-title--idee{% endif %}">
+                                            {{ probleme.titre }}
+                                        </a>
+                                        <small class="d-block m3-text-muted">
+                                            n° {{ probleme.idProbleme }} ·
+                                            {% for categorie in probleme.categories %}
+                                                {{ categorie.libelle }}{% if not loop.last %}, {% endif %}
+                                            {% else %}
+                                                Non catégorisé
+                                            {% endfor %}
+                                        </small>
+                                    </td>
+                                    <td class="m3-text-muted">
+                                        {% if probleme.adresse is not null %}
+                                            {{ probleme.adresse.numeroRue }} {{ probleme.adresse.libelleRue }}, {{ probleme.adresse.ville }}
+                                        {% else %}
+                                            Sans adresse
+                                        {% endif %}
+                                    </td>
+                                    <td class="m3-text-muted text-nowrap">{{ probleme.dateHeure|date('d/m/Y') }}</td>
+                                    <td class="text-end text-nowrap bo-soutiens">{{ probleme.upvote }}</td>
+                                    <td>
+                                        {% set etat_min = probleme.etat|lower %}
+                                        {% if etat_min == 'signalé' %}
+                                            <p class="bo-etat-badge bo-etat-badge--signale mb-0">Signalé</p>
+                                        {% elseif etat_min == 'en cours' %}
+                                            <p class="bo-etat-badge bo-etat-badge--encours mb-0">En cours</p>
+                                        {% else %}
+                                            <p class="bo-etat-badge bo-etat-badge--resolu mb-0">Résolu</p>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="#" class="bo-chevron-btn" aria-label="Traiter {{ probleme.titre }}"></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="node_modules/datatables.net/js/dataTables.js"></script>
+    <script src="node_modules/datatables.net-bs5/js/dataTables.bootstrap5.js"></script>
+    <script src="js/backoffice.js"></script>
+{% endblock %}

@@ -1,3 +1,6 @@
+// =====================================================================
+// CONFIGURATION BOOTSTRAP (variables Sass + imports)
+// =====================================================================
 @import "../node_modules/bootstrap/scss/functions";
 
 $primary: #296A48;
@@ -26,6 +29,9 @@ $card-border-radius: 1.5rem;
 @import "../node_modules/bootstrap/scss/root";
 @import "../node_modules/bootstrap/scss/bootstrap";
 
+// =====================================================================
+// COULEURS M3 (thème clair)
+// =====================================================================
 :root {
   --m3-primary: #296A48;
   --m3-on-primary: #FFFFFF;
@@ -49,12 +55,13 @@ $card-border-radius: 1.5rem;
   --m3-surface-carte: var(--m3-surface-container-lowest);
   --m3-cta-bg: #296A48;
   --m3-cta-fg: #FFFFFF;
-  --m3-badge-neutral-bg: #E4EAE3;
-  --m3-badge-neutral-fg: #404942;
+  --m3-badge-encours-bg: #FFDEAC;
+  --m3-badge-encours-fg: #271900;
   --m3-survol: rgba(23, 29, 25, 0.08);
 }
 
-:root, [data-bs-theme] {
+:root,
+[data-bs-theme] {
   --bs-body-bg: var(--m3-fond);
   --bs-body-color: var(--m3-on-surface);
   --bs-secondary-color: var(--m3-on-surface-variant);
@@ -62,11 +69,16 @@ $card-border-radius: 1.5rem;
   --bs-card-bg: var(--m3-surface-carte);
 }
 
+// =====================================================================
+// COMMUN À TOUTES LES PAGES (en-tête, icônes, navigation)
+// =====================================================================
 body {
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-.titre-m3 { font-family: $headings-font-family; }
+.titre-m3 {
+  font-family: $headings-font-family;
+}
 
 .material-symbols-rounded {
   font-size: 20px;
@@ -74,9 +86,14 @@ body {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 
-.icone-pleine { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+.icone-pleine {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
 
-:focus-visible { outline: 3px solid var(--m3-primary); outline-offset: 2px; }
+:focus-visible {
+  outline: 3px solid var(--m3-primary);
+  outline-offset: 2px;
+}
 
 .card {
   --bs-card-bg: var(--m3-surface-carte);
@@ -93,7 +110,11 @@ body {
   color: var(--m3-on-primary);
 }
 
-.logo-texte { font-weight: 700; font-size: 20px; color: var(--m3-on-primary-container); }
+.logo-texte {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--m3-on-primary-container);
+}
 
 .nav-pill-m3 {
   display: inline-flex;
@@ -110,15 +131,33 @@ body {
   font-size: 16px;
 }
 
-.nav-pill-m3:hover { color: var(--m3-on-surface); background: var(--m3-survol); }
-.nav-pill-m3.active { background: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
-.nav-pill-m3.active .material-symbols-rounded { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
-
-@media (max-width: 575.98px) {
-  .nav-pill-m3 .material-symbols-rounded { display: none; }
-  .nav-pill-m3 { padding: 0 16px; }
+.nav-pill-m3:hover {
+  color: var(--m3-on-surface);
+  background: var(--m3-survol);
 }
 
+.nav-pill-m3.active {
+  background: var(--m3-secondary-container);
+  color: var(--m3-on-secondary-container);
+}
+
+.nav-pill-m3.active .material-symbols-rounded {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+@media (max-width: 575.98px) {
+  .nav-pill-m3 .material-symbols-rounded {
+    display: none;
+  }
+
+  .nav-pill-m3 {
+    padding: 0 16px;
+  }
+}
+
+// =====================================================================
+// BOUTONS
+// =====================================================================
 .btn-tonal-tertiaire {
   display: inline-flex;
   align-items: center;
@@ -133,7 +172,22 @@ body {
   font-size: 16px;
 }
 
-.btn-tonal-tertiaire:hover { color: var(--m3-on-tertiary-container); filter: brightness(0.96); }
+.btn-tonal-tertiaire:hover {
+  color: var(--m3-on-tertiary-container);
+  filter: brightness(0.96);
+}
+
+.btn-texte-m3 {
+  @extend .btn-tonal-tertiaire;
+  background: transparent;
+  color: var(--m3-on-surface-variant);
+}
+
+.btn-texte-m3:hover {
+  color: var(--m3-on-surface);
+  background: var(--m3-survol);
+  filter: none;
+}
 
 .btn-primary {
   --bs-btn-bg: var(--m3-primary);
@@ -153,7 +207,10 @@ body {
   font-weight: 600;
   text-decoration: none;
 
-  &:hover { filter: brightness(0.95); color: var(--m3-on-secondary-container); }
+  &:hover {
+    filter: brightness(0.95);
+    color: var(--m3-on-secondary-container);
+  }
 }
 
 .btn-light {
@@ -161,9 +218,15 @@ body {
   color: #171D19;
   border: 0;
 
-  &:hover { background-color: #E4EAE3; color: #171D19; }
+  &:hover {
+    background-color: #E4EAE3;
+    color: #171D19;
+  }
 }
 
+// =====================================================================
+// PAGE D'ACCUEIL
+// =====================================================================
 .m3-brand-title {
   color: var(--m3-primary);
   font-size: clamp(2.5rem, 5vw, 3.75rem);
@@ -178,7 +241,9 @@ body {
   color: var(--m3-on-surface);
 }
 
-.m3-text-muted { color: var(--m3-on-surface-variant); }
+.m3-text-muted {
+  color: var(--m3-on-surface-variant);
+}
 
 .m3-hero-logo-card {
   background-color: #FFFFFF;
@@ -191,7 +256,11 @@ body {
   width: 100%;
   box-shadow: 0 8px 32px rgba(23, 29, 25, 0.06);
 
-  img { width: 100%; height: auto; display: block; }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 }
 
 .m3-intro-card {
@@ -215,9 +284,10 @@ body {
   align-items: center;
   justify-content: center;
 
-  &--green { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
-  &--sage { background-color: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
-  &--blue { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
+  &--green {
+    background-color: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+  }
 }
 
 .m3-badge {
@@ -228,12 +298,25 @@ body {
   font-weight: 600;
   text-align: center;
 
-  &--signale { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
-  &--encours { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
-  &--resolu { background-color: var(--m3-badge-neutral-bg); color: var(--m3-badge-neutral-fg); }
+  &--signale {
+    background-color: var(--m3-tertiary-container);
+    color: var(--m3-on-tertiary-container);
+  }
+
+  &--encours {
+    background-color: var(--m3-badge-encours-bg);
+    color: var(--m3-badge-encours-fg);
+  }
+
+  &--resolu {
+    background-color: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+  }
 }
 
-.m3-stats-band { background-color: var(--m3-secondary-container); }
+.m3-stats-band {
+  background-color: var(--m3-secondary-container);
+}
 
 .m3-stat-number {
   color: var(--m3-primary);
@@ -249,6 +332,9 @@ body {
   border-radius: 2.5rem;
 }
 
+// =====================================================================
+// PIED DE PAGE (toutes les pages)
+// =====================================================================
 .m3-footer {
   background-color: var(--m3-surface-container-low);
   border-top: 1px solid var(--m3-outline-variant);
@@ -265,5 +351,992 @@ body {
   color: var(--m3-on-surface-variant);
   text-decoration: none;
 
-  &:hover { color: var(--m3-primary); text-decoration: underline; }
+  &:hover {
+    color: var(--m3-primary);
+    text-decoration: underline;
+  }
+}
+
+// =====================================================================
+// PAGE DE CONNEXION (et styles communs aux pages de compte)
+// =====================================================================
+:root {
+  --m3-error: #BA1A1A;
+  --m3-error-container: #FFDAD6;
+  --m3-on-error-container: #93000A;
+}
+
+.panneau-m3 {
+  border-radius: 28px;
+  background-color: var(--m3-surface-container-high);
+}
+
+.carte-blanche {
+  border-radius: 24px;
+  background-color: var(--m3-surface-carte);
+}
+
+.titre-compte {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(2rem, 2vw + 1.25rem, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+// Champ M3 « outlined » : le libellé est posé sur la bordure
+.champ-m3 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 8px 0 16px;
+  border: 1px solid var(--m3-outline);
+  border-radius: 12px;
+  background-color: var(--m3-surface-carte);
+
+  .etiquette {
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    padding: 0 4px;
+    background-color: var(--m3-surface-carte);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--m3-on-surface-variant);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    color: var(--m3-on-surface);
+  }
+
+  // Le focus se voit sur tout le champ, pas seulement sur l'input
+  &:focus-within {
+    border-color: var(--m3-primary);
+    box-shadow: inset 0 0 0 1px var(--m3-primary);
+
+    .etiquette {
+      color: var(--m3-primary);
+    }
+  }
+}
+
+.bouton-oeil {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--m3-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: var(--m3-survol);
+  }
+}
+
+.bandeau-erreur,
+.bandeau-succes {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+}
+
+.bandeau-erreur {
+  background-color: var(--m3-error-container);
+  color: var(--m3-on-error-container);
+}
+
+.bandeau-succes {
+  background-color: var(--m3-primary-container);
+  color: var(--m3-on-primary-container);
+}
+
+.btn-connexion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+// =====================================================================
+// PAGE D'INSCRIPTION
+// =====================================================================
+// Titre de chaque groupe de champs. Le float: left de Bootstrap est gardé :
+// il laisse la légende dans la boîte blanche au lieu de la poser sur la bordure
+.titre-fieldset {
+  margin-bottom: 0;
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.grille-deux {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px 12px;
+}
+
+// Petit champ (numéro, code postal) à côté d'un grand (rue, ville)
+.grille-adresse {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 20px 12px;
+
+  .pleine-largeur {
+    grid-column: 1 / -1;
+  }
+
+  .etiquette {
+    white-space: nowrap;
+  }
+}
+
+.aide-champ {
+  margin: 4px 0 0;
+  padding: 0 16px;
+  font-size: 12px;
+  color: var(--m3-on-surface-variant);
+}
+
+// Règles du mot de passe, cochées par js/compte.js pendant la frappe
+.criteres-mdp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0 16px;
+  list-style: none;
+  font-size: 13px;
+  color: var(--m3-on-surface-variant);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .material-symbols-rounded {
+    font-size: 18px;
+  }
+
+  li.ok {
+    color: var(--m3-primary);
+  }
+}
+
+.accord-mdp {
+  margin: 8px 0 0;
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--m3-error);
+
+  &.ok {
+    color: var(--m3-primary);
+  }
+}
+
+.bandeau-erreur ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+// =====================================================================
+// BACK OFFICE
+// =====================================================================
+@mixin bo-icone($icone, $taille: 20px, $plein: 0) {
+  content: $icone;
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: $taille;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  display: inline-block;
+  font-feature-settings: 'liga';
+  font-variation-settings: 'FILL'$plein, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+.bo-layout {
+  min-height: calc(100vh - 64px);
+  border-top: 1px solid #C0C9C0;
+  background-color: #F6FBF4;
+  color: #171D19;
+  font-size: 14px;
+}
+
+.bo-sidebar {
+  background-color: #F0F5EE;
+  border-bottom: 1px solid #C0C9C0;
+
+  @media (min-width: 992px) {
+    width: 288px;
+    flex: none;
+    border-bottom: 0;
+    border-right: 1px solid #C0C9C0;
+  }
+}
+
+.bo-brand-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #404942;
+}
+
+.bo-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #404942;
+}
+
+.bo-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 28px;
+  color: #404942;
+  text-decoration: none;
+  font-weight: 500;
+
+  &::before {
+    @include bo-icone('', 22px, 0);
+  }
+
+  &--signalements::before {
+    content: 'campaign';
+  }
+
+  &--idees::before {
+    content: 'lightbulb';
+  }
+
+  &--moderation::before {
+    content: 'flag';
+  }
+
+  &--equipes::before {
+    content: 'groups';
+  }
+
+  &--categories::before {
+    content: 'category';
+  }
+
+  &--public::before {
+    content: 'open_in_new';
+    font-size: 20px;
+  }
+
+  &:hover {
+    background-color: #E4EAE3;
+    color: #171D19;
+  }
+
+  &.active {
+    background-color: #D1E8D6;
+    color: #374B3E;
+    font-weight: 600;
+
+    &::before {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  }
+}
+
+.bo-nav-footer-link {
+  height: 48px;
+  border-radius: 24px;
+}
+
+.bo-count {
+  margin-left: auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background-color: #E4EAE3;
+  color: #404942;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  .bo-nav-link.active & {
+    background-color: #296A48;
+    color: #FFFFFF;
+  }
+}
+
+.bo-user-card {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+}
+
+.bo-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #BFE9F8;
+  color: #224C58;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.bo-logout-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #404942;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+
+  &::before {
+    @include bo-icone('logout', 20px, 0);
+  }
+
+  &:hover {
+    background-color: #E4EAE3;
+    color: #171D19;
+  }
+}
+
+.bo-main {
+  padding: 28px 32px 40px;
+}
+
+.bo-title {
+  font-family: $headings-font-family;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #171D19;
+}
+
+.bo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #C0C9C0;
+  border-radius: 12px;
+  background-color: transparent;
+  color: #404942;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+
+  .bo-chip-count {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  &:hover {
+    background-color: #E4EAE3;
+    color: #171D19;
+  }
+
+  &.active {
+    padding-left: 12px;
+    border-color: #D1E8D6;
+    background-color: #D1E8D6;
+    color: #374B3E;
+    font-weight: 600;
+
+    &::before {
+      @include bo-icone('check', 18px, 0);
+    }
+  }
+}
+
+.bo-field {
+  position: relative;
+  min-width: 210px;
+
+  label {
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    padding: 0 4px;
+    background: linear-gradient(to bottom, #F6FBF4 50%, #FFFFFF 50%);
+    font-size: 12px;
+    font-weight: 500;
+    color: #404942;
+    z-index: 2;
+  }
+
+  .form-select {
+    height: 48px;
+    border-radius: 12px;
+    border-color: #717972;
+    background-color: #FFFFFF;
+    color: #171D19;
+    font-size: 14px;
+  }
+}
+
+.bo-table-card {
+  border-radius: 24px;
+  background-color: #FFFFFF;
+  overflow: hidden;
+
+  .dt-container .dt-layout-row {
+    margin-top: 0 !important;
+  }
+
+  .dt-container .row:first-child {
+    padding: 16px 20px 12px;
+    align-items: center;
+  }
+
+  .dt-container .row:last-child {
+    padding: 12px 20px 16px;
+    align-items: center;
+    color: #404942;
+    font-size: 14px;
+  }
+
+  .dt-search input {
+    height: 48px;
+    border: 0;
+    border-radius: 24px;
+    background-color: #E4EAE3;
+    color: #171D19;
+    padding: 0 18px;
+    margin-left: 0;
+    min-width: 280px;
+    font-size: 15px;
+
+    &:focus {
+      box-shadow: none;
+      outline: 2px solid #296A48;
+      background-color: #E4EAE3;
+    }
+  }
+
+  .dt-length select {
+    border-radius: 12px;
+    border-color: #C0C9C0;
+  }
+
+  .pagination {
+    gap: 4px;
+
+    .page-link {
+      border: 0;
+      border-radius: 50%;
+      min-width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #404942;
+      background-color: transparent;
+
+      &:hover {
+        background-color: #E4EAE3;
+        color: #171D19;
+      }
+    }
+
+    .page-item.active .page-link {
+      background-color: #D1E8D6;
+      color: #374B3E;
+      font-weight: 600;
+    }
+  }
+
+  table.table {
+    margin: 0;
+    --bs-table-bg: #FFFFFF;
+    --bs-table-hover-bg: #F0F5EE;
+
+    thead th {
+      height: 48px;
+      padding: 0 20px;
+      border-bottom: 1px solid #C0C9C0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #404942;
+      background-color: #FFFFFF;
+    }
+
+    tbody td {
+      min-height: 64px;
+      padding: 12px 20px;
+      border-bottom: 1px solid #E4EAE3;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover td {
+      background-color: #F0F5EE;
+    }
+  }
+}
+
+.bo-row-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #171D19;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+
+  &:hover {
+    color: #296A48;
+  }
+
+  &--idee::before {
+    @include bo-icone('lightbulb', 18px, 0);
+    color: #296A48;
+  }
+}
+
+.bo-soutiens {
+  color: #404942;
+
+  &::before {
+    @include bo-icone('thumb_up', 16px, 0);
+    vertical-align: -3px;
+    margin-right: 4px;
+  }
+}
+
+.bo-etat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px 0 8px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+
+  &--signale {
+    background-color: #BFE9F8;
+    color: #224C58;
+
+    &::before {
+      @include bo-icone('fiber_manual_record', 16px, 1);
+    }
+  }
+
+  &--encours {
+    background-color: #FFDEAC;
+    color: #271900;
+
+    &::before {
+      @include bo-icone('autorenew', 16px, 0);
+    }
+  }
+
+  &--resolu {
+    background-color: #ADF2C6;
+    color: #075232;
+
+    &::before {
+      @include bo-icone('check_circle', 16px, 0);
+    }
+  }
+}
+
+.bo-chevron-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #404942;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+
+  &::before { @include bo-icone('chevron_right', 20px, 0); }
+  &:hover { background-color: #E4EAE3; color: #171D19; }
+}
+
+
+
+
+
+
+
+
+
+
+// =====================================================================
+// PAGES SIGNALEMENTS ET BOÎTE À IDÉES
+// =====================================================================
+// Grand panneau gris arrondi qui contient le titre et les cartes
+.panneau-liste {
+  max-width: 960px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  border-radius: 28px;
+  background-color: var(--m3-surface-container-high);
+}
+
+// Filtres à gauche, liste ou carte à droite ; les filtres passent au-dessus sur petit écran
+.mise-en-page-liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 1296px;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+
+  .panneau-liste {
+    flex: 999 1 560px;
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+// ---------- Panneau des filtres ----------
+.panneau-filtres {
+  flex: 1 1 264px;
+  max-width: 320px;
+  padding: 24px 16px;
+  border-radius: 28px;
+  background-color: var(--m3-surface-container-high);
+
+  @media (max-width: 879.98px) { max-width: none; }
+
+  fieldset { margin: 0; padding: 0; border: 0; }
+}
+
+.titre-filtres {
+  margin: 0;
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.lien-reinitialiser {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--m3-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+
+  &:hover { background-color: var(--m3-survol); color: var(--m3-primary); }
+}
+
+.legende-filtre {
+  margin-bottom: 8px;
+  font-family: $headings-font-family;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--m3-on-surface-variant);
+}
+
+.separateur-filtres {
+  margin: 0;
+  border-top: 1px solid var(--m3-outline-variant);
+  opacity: 1;
+}
+
+// Pastille d'état cochable (filter chip M3) : la coche n'apparaît que si elle est cochée
+.chip-filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--m3-outline-variant);
+  border-radius: 8px;
+  color: var(--m3-on-surface-variant);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  .material-symbols-rounded { display: none; font-size: 18px; }
+
+  &:hover { background-color: var(--m3-survol); }
+
+  &:has(input:checked) {
+    padding-left: 8px;
+    border-color: var(--m3-secondary-container);
+    background-color: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+
+    .material-symbols-rounded { display: inline; }
+  }
+
+  // La case est cachée : le focus clavier se voit sur la pastille
+  &:has(input:focus-visible) { outline: 3px solid var(--m3-primary); outline-offset: 2px; }
+}
+
+// Ligne de catégorie : case, icône, libellé et nombre de problèmes
+.ligne-categorie {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--m3-on-surface);
+  font-size: 14px;
+  cursor: pointer;
+
+  // Case dessinée comme dans la maquette (bordure de 2px, coche blanche sur fond vert)
+  input {
+    appearance: none;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 2px solid var(--m3-on-surface-variant);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--m3-primary);
+      background: var(--m3-primary) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e") center / 100% no-repeat;
+    }
+
+    &:focus-visible { outline: 3px solid var(--m3-primary); outline-offset: 2px; }
+  }
+
+  .material-symbols-rounded { color: var(--m3-primary); }
+
+  &:hover { background-color: var(--m3-survol); }
+
+  // Catégorie sans problème avec les filtres actuels : libellé grisé
+  &--vide { color: var(--m3-outline); }
+
+  &:has(input:checked) {
+    background-color: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+
+    .material-symbols-rounded {
+      color: var(--m3-on-secondary-container);
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  }
+}
+
+.valeur-periode {
+  font-family: $font-family-sans-serif;
+  font-weight: 600;
+  color: var(--m3-primary);
+}
+
+.nombre-categorie {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--m3-on-surface-variant);
+}
+
+.titre-liste {
+  margin: 0;
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+// Une carte blanche par signalement ou idée
+.carte-probleme {
+  padding: 20px;
+  border-radius: 28px;
+  background-color: var(--m3-surface-carte);
+}
+
+// Vignette de la photo (ou de la vidéo) à gauche de la carte
+.media-probleme {
+  flex: 0 0 128px;
+  min-height: 112px;
+  max-height: 160px;
+  border-radius: 16px;
+  object-fit: cover;
+  background-color: var(--m3-surface-container-high);
+  color: var(--m3-on-surface-variant);
+
+  .material-symbols-rounded { font-size: 32px; }
+}
+
+// Le texte prend toute la place restante
+.corps-probleme {
+  flex: 999 1 280px;
+  min-width: 0;
+}
+
+.categorie-probleme {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--m3-on-surface-variant);
+
+  .material-symbols-rounded { font-size: 18px; color: var(--m3-primary); }
+}
+
+.titre-carte {
+  margin: 0;
+  font-family: $headings-font-family;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.infos-probleme {
+  font-size: 13px;
+  color: var(--m3-on-surface-variant);
+
+  .material-symbols-rounded { font-size: 16px; }
+}
+
+// Badge d'état : même forme, couleur selon l'état
+.badge-etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px 0 8px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-weight: 500;
+
+  .material-symbols-rounded { font-size: 18px; }
+}
+
+.etat-signale { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
+.etat-signale .material-symbols-rounded { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+.etat-encours { background-color: var(--m3-badge-encours-bg); color: var(--m3-badge-encours-fg); }
+.etat-resolu { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+
+// Compteurs de votes (affichage seulement, le vote n'est pas encore codé)
+.vote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  background-color: var(--m3-surface-container);
+  color: var(--m3-on-surface-variant);
+  font-weight: 500;
+  font-size: 13px;
+
+  .material-symbols-rounded { font-size: 20px; }
+}
+
+.vote-pour { border-radius: 18px 8px 8px 18px; }
+.vote-contre { border-radius: 8px 18px 18px 8px; }
+
+// =====================================================================
+// CARTE DES PROBLÈMES ET BASCULE LISTE / CARTE
+// =====================================================================
+// La carte prend la place des articles dans le panneau de la liste, avec le même arrondi
+.carte-problemes {
+  height: clamp(420px, 70vh, 640px);
+  border-radius: 28px;
+}
+
+// Onglets M3 de la maquette : bascule entre la liste et la carte
+.onglets-m3 {
+  display: flex;
+  border-bottom: 1px solid var(--m3-outline-variant);
+
+  a {
+    position: relative;
+    min-width: 128px;
+    height: 48px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--m3-on-surface-variant);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+
+    &:hover {
+      background-color: var(--m3-survol);
+      color: var(--m3-on-surface);
+    }
+
+    &.active {
+      color: var(--m3-primary);
+
+      // Barre soulignée sous l'onglet actif
+      &::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: -1px;
+        height: 3px;
+        border-radius: 3px 3px 0 0;
+        background-color: var(--m3-primary);
+      }
+    }
+  }
+}
+
+// ---------- Thème sombre ----------
+// Activé quand <html> porte data-bs-theme="dark" (le bouton JS viendra plus tard).
+// Mêmes noms de variables que le thème clair : seules les valeurs changent.
+[data-bs-theme="dark"] {
+  --m3-primary: #92D5AB;
+  --m3-on-primary: #003920;
+  --m3-primary-container: #075232;
+  --m3-on-primary-container: #ADF2C6;
+  --m3-secondary-container: #374B3E;
+  --m3-on-secondary-container: #D1E8D6;
+  --m3-tertiary-container: #224C58;
+  --m3-on-tertiary-container: #BFE9F8;
+  --m3-surface: #0F1511;
+  --m3-on-surface: #DFE4DD;
+  --m3-on-surface-variant: #C0C9C0;
+  --m3-outline: #8A938B;
+  --m3-outline-variant: #404942;
+  --m3-surface-container-low: #171D19;
+  --m3-surface-container: #1B211D;
+  --m3-surface-container-high: #1B211D;
+  --m3-surface-carte: #262B27;
+  --m3-cta-bg: #92D5AB;
+  --m3-cta-fg: #003920;
+  --m3-badge-encours-bg: #5F4100;
+  --m3-badge-encours-fg: #FFDEAC;
+  --m3-survol: rgba(223, 228, 221, 0.08);
 }

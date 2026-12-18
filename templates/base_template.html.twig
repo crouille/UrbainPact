@@ -24,9 +24,18 @@
         <a href="index.php?controleur=probleme&amp;methode=lister" class="nav-pill-m3{% if menu == 'problemes' %} active{% endif %}"{% if menu == 'problemes' %} aria-current="page"{% endif %}>
             <span class="material-symbols-rounded" aria-hidden="true">campaign</span>Signalements
         </a>
-        <a href="index.php?controleur=probleme&amp;methode=lister" class="nav-pill-m3{% if menu == 'idees' %} active{% endif %}"{% if menu == 'idees' %} aria-current="page"{% endif %}>
+        <a href="index.php?controleur=probleme&amp;methode=lister&amp;type=idees" class="nav-pill-m3{% if menu == 'idees' %} active{% endif %}"{% if menu == 'idees' %} aria-current="page"{% endif %}>
             <span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>Boîte à idées
         </a>
+        {% if utilisateurConnecte %}
+            {% if utilisateurConnecte.role == 'admin' or utilisateurConnecte.role == 'agent' %}
+                <a href="index.php?controleur=probleme&amp;methode=backoffice"
+                   class="nav-pill-m3 {% if menu == 'backoffice' %}active{% endif %}">
+                    <span class="material-symbols-rounded" aria-hidden="true">admin_panel_settings</span>
+                    Back-office
+                </a>
+            {% endif %}
+        {% endif %}
     </nav>
     <div class="flex-grow-1"></div>
     {% block header_search %}{% endblock %}
@@ -34,7 +43,7 @@
         <span class="small fw-semibold">{{ utilisateurConnecte.prenom }} {{ utilisateurConnecte.nom }}</span>
         <a href="index.php?controleur=utilisateur&amp;methode=deconnecter" class="btn-tonal-tertiaire">Se déconnecter</a>
     {% else %}
-        <a href="index.php?controleur=utilisateur&amp;methode=afficherInscription" class="nav-pill-m3">Créer un compte</a>
+        <a href="index.php?controleur=utilisateur&amp;methode=afficherInscription" class="btn-texte-m3">Créer un compte</a>
         <a href="index.php?controleur=utilisateur&amp;methode=afficherConnexion" class="btn-tonal-tertiaire" aria-label="Connexion">
             <span class="material-symbols-rounded d-sm-none" aria-hidden="true">person</span>
             <span class="d-none d-sm-inline">Connexion</span>
@@ -68,7 +77,7 @@
                 <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
                     <li><a class="m3-footer-link" href="index.php">Accueil</a></li>
                     <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Signalements</a></li>
-                    <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Boîte à idées</a></li>
+                    <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister&amp;type=idees">Boîte à idées</a></li>
                     <li><a class="m3-footer-link" href="index.php?controleur=utilisateur&amp;methode=afficherConnexion">Connexion</a></li>
                 </ul>
             </div>

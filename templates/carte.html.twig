@@ -1,0 +1,35 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Carte des {{ menu == 'idees' ? 'idées' : 'signalements' }} - {{ config.website.title }}{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="node_modules/leaflet/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+    {% set libelle = menu == 'idees' ? 'idées' : 'signalements' %}
+    {# Même panneau que la liste (problemes.html.twig), la carte remplace les articles #}
+    <div class="mise-en-page-liste">
+    {% include 'filtres.html.twig' with {methode: 'carte'} %}
+    <main class="panneau-liste d-flex flex-column gap-3">
+        <div class="px-1">
+            <h1 class="titre-liste">{% if menu == 'idees' %}Boîte à idées{% else %}Signalements{% endif %}</h1>
+            <p class="m3-text-muted mt-1 mb-0">{{ points|length }} {{ libelle }} sur la carte</p>
+        </div>
+        {% include 'bascule_affichage.html.twig' with {vue: 'carte'} %}
+        <div
+            id="carte"
+            class="carte-problemes"
+            role="region"
+            aria-label="Carte des {{ libelle }}"
+            data-points="{{ points|json_encode }}"
+        ></div>
+    </main>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="node_modules/leaflet/dist/leaflet.js"></script>
+    <script src="js/carte.js"></script>
+    <script src="js/filtres.js"></script>
+{% endblock %}
