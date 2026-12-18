@@ -15,6 +15,7 @@
                 {{ problemes|length }} {% if menu == 'idees' %}idée(s){% else %}signalement(s){% endif %}
             </p>
         </div>
+        {% include 'bascule_affichage.html.twig' with {vue: 'liste'} %}
 
         {% for probleme in problemes %}
             <article class="carte-probleme d-flex flex-wrap gap-3">
