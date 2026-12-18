@@ -1269,6 +1269,12 @@ body {
 .carte-problemes {
   height: clamp(420px, 70vh, 640px);
   border-radius: 28px;
+
+  // Sur l'accueil la carte est un aperçu : moins haute, coins des cartes de l'accueil
+  &--accueil {
+    height: clamp(320px, 50vh, 440px);
+    border-radius: 1.5rem;
+  }
 }
 
 // Onglets M3 de la maquette : bascule entre la liste et la carte

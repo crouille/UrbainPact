@@ -180,8 +180,8 @@ class ControllerProbleme extends Controller
      * @brief Affiche la page d'accueil du site.
      *
      * @details Récupère les problèmes depuis la base de données, calcule le nombre
-     * de signalements, de problèmes résolus et d'idées, puis affiche le template
-     * Twig 'accueil.html.twig'.
+     * de signalements, de problèmes résolus et d'idées, prépare les points de la carte
+     * (signalements non résolus), puis affiche le template Twig 'accueil.html.twig'.
      *
      * @throws \Exception Si une erreur survient lors du chargement du template Twig.
      */
@@ -194,10 +194,15 @@ class ControllerProbleme extends Controller
         $nbSignalements = 0;
         $nbResolus = 0;
         $nbIdees = 0;
+        // Carte « près de vous » : les signalements qui restent à traiter
+        $aTraiter = [];
 
         foreach ($problemes as $probleme) {
             if ($probleme->getType()) {
                 $nbSignalements++;
+                if ($probleme->getEtat() !== 'résolu') {
+                    $aTraiter[] = $probleme;
+                }
             } else {
                 $nbIdees++;
             }
@@ -210,6 +215,7 @@ class ControllerProbleme extends Controller
         $template = $this->getTwig()->load('accueil.html.twig');
         echo $template->render(array(
             'problemes' => $problemes,
+            'points' => $this->preparerPoints($aTraiter),
             'nbSignalements' => $nbSignalements,
             'nbResolus' => $nbResolus,
             'nbIdees' => $nbIdees,
@@ -326,9 +332,25 @@ class ControllerProbleme extends Controller
     public function carte(): void
     {
         $donnees = $this->preparerProblemesFiltres();
+        $donnees['points'] = $this->preparerPoints($donnees['problemes']);
 
+        $template = $this->getTwig()->load('carte.html.twig');
+        echo $template->render($donnees);
+    }
+
+    /**
+     * @brief Transforme des problèmes en points pour la carte (js/carte.js).
+     *
+     * @details Un tableau simple par problème : latitude, longitude, titre, type, état, adresse.
+     * Les objets ne sont pas envoyés tels quels : leurs attributs privés ne passeraient pas dans json_encode.
+     *
+     * @param array $problemes Problèmes avec leurs coordonnées (findAllWithDetail ou findByTypeWithDetail)
+     * @return array Un point par problème
+     */
+    private function preparerPoints(array $problemes): array
+    {
         $points = [];
-        foreach ($donnees['problemes'] as $probleme) {
+        foreach ($problemes as $probleme) {
             $coordonnees = $probleme->getCoordonnees();
             $adresse = $probleme->getAdresse();
 
@@ -342,10 +364,7 @@ class ControllerProbleme extends Controller
                 'adresse' => $adresse === null ? null : trim($adresse->getNumeroRue() . ' ' . $adresse->getLibelleRue() . ', ' . $adresse->getCodePostal() . ' ' . $adresse->getVille())
             ];
         }
-
-        $donnees['points'] = $points;
-        $template = $this->getTwig()->load('carte.html.twig');
-        echo $template->render($donnees);
+        return $points;
     }
 
     public function backoffice(): void

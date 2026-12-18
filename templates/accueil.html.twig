@@ -2,6 +2,10 @@
 
 {% block title %}Accueil - {{ config.website.title }}{% endblock %}
 
+{% block css %}
+    <link rel="stylesheet" href="node_modules/leaflet/dist/leaflet.css">
+{% endblock %}
+
 {% block content %}
     <main>
         <section class="container py-5">
@@ -109,9 +113,14 @@
 
         <section class="container py-5">
             <h2 class="fw-bold mb-4">Les signalements près de vous</h2>
-            {# Carte OpenStreetMap, à réactiver quand la partie carte sera faite :
-            <div id="carte"></div>
-            #}
+            {# Ajout par rapport à la maquette : la carte des signalements à traiter, au-dessus des 3 derniers #}
+            <div
+                id="carte"
+                class="carte-problemes carte-problemes--accueil mb-4"
+                role="region"
+                aria-label="Carte des signalements à traiter"
+                data-points="{{ points|json_encode }}"
+            ></div>
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 {% for probleme in problemes|slice(0, 3) %}
                     <div class="col">
@@ -142,4 +151,9 @@
             </div>
         </section>
     </main>
+{% endblock %}
+
+{% block script %}
+    <script src="node_modules/leaflet/dist/leaflet.js"></script>
+    <script src="js/carte.js"></script>
 {% endblock %}
