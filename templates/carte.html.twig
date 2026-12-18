@@ -1,0 +1,33 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}Carte - {{ config.website.title }}{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="node_modules/leaflet/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+    <main>
+        <h1 class="visually-hidden">Carte des signalements et des idées</h1>
+        <div class="d-flex flex-wrap gap-3 px-3 py-2 small">
+            <span class="d-inline-flex align-items-center gap-2">
+                <span class="carte-legende-point carte-legende-point--signalement" aria-hidden="true"></span>Signalement
+            </span>
+            <span class="d-inline-flex align-items-center gap-2">
+                <span class="carte-legende-point carte-legende-point--idee" aria-hidden="true"></span>Idée
+            </span>
+        </div>
+        <div
+            id="carte"
+            class="carte-problemes"
+            role="region"
+            aria-label="Carte des problèmes"
+            data-points="{{ points|json_encode }}"
+        ></div>
+    </main>
+{% endblock %}
+
+{% block script %}
+    <script src="node_modules/leaflet/dist/leaflet.js"></script>
+    <script src="js/carte.js"></script>
+{% endblock %}
