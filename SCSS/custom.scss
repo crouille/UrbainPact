@@ -1006,6 +1006,144 @@ body {
   background-color: var(--m3-surface-container-high);
 }
 
+// Filtres à gauche, liste ou carte à droite ; les filtres passent au-dessus sur petit écran
+.mise-en-page-liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 1296px;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+
+  .panneau-liste {
+    flex: 999 1 560px;
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+// ---------- Panneau des filtres ----------
+.panneau-filtres {
+  flex: 1 1 264px;
+  max-width: 320px;
+  padding: 24px 16px;
+  border-radius: 28px;
+  background-color: var(--m3-surface-container-high);
+
+  @media (max-width: 879.98px) { max-width: none; }
+
+  fieldset { margin: 0; padding: 0; border: 0; }
+}
+
+.titre-filtres {
+  margin: 0;
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.lien-reinitialiser {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--m3-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+
+  &:hover { background-color: var(--m3-survol); color: var(--m3-primary); }
+}
+
+.legende-filtre {
+  margin-bottom: 8px;
+  font-family: $headings-font-family;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--m3-on-surface-variant);
+}
+
+.separateur-filtres {
+  margin: 0;
+  border-top: 1px solid var(--m3-outline-variant);
+  opacity: 1;
+}
+
+// Pastille d'état cochable (filter chip M3) : la coche n'apparaît que si elle est cochée
+.chip-filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--m3-outline-variant);
+  border-radius: 8px;
+  color: var(--m3-on-surface-variant);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  .material-symbols-rounded { display: none; font-size: 18px; }
+
+  &:hover { background-color: var(--m3-survol); }
+
+  &:has(input:checked) {
+    padding-left: 8px;
+    border-color: var(--m3-secondary-container);
+    background-color: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+
+    .material-symbols-rounded { display: inline; }
+  }
+
+  // La case est cachée : le focus clavier se voit sur la pastille
+  &:has(input:focus-visible) { outline: 3px solid var(--m3-primary); outline-offset: 2px; }
+}
+
+// Ligne de catégorie : case, icône, libellé et nombre de problèmes
+.ligne-categorie {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--m3-on-surface);
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--m3-primary);
+  }
+
+  .material-symbols-rounded { color: var(--m3-primary); }
+
+  &:hover { background-color: var(--m3-survol); }
+
+  &:has(input:checked) {
+    background-color: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+
+    .material-symbols-rounded {
+      color: var(--m3-on-secondary-container);
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  }
+}
+
+.nombre-categorie {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--m3-on-surface-variant);
+}
+
 .titre-liste {
   margin: 0;
   font-family: $headings-font-family;

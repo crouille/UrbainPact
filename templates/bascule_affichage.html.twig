@@ -1,11 +1,10 @@
 {# Onglets Liste / Carte de la maquette. Variable attendue : vue ('liste' ou 'carte').
-   Le type (signalements ou idées) vient de menu et suit d'un onglet à l'autre. #}
-{% set suffixe = menu == 'idees' ? '&type=idees' : '' %}
+   requeteFiltres (type, état, catégories, période) vient du contrôleur : les filtres suivent d'un onglet à l'autre. #}
 <nav class="onglets-m3" aria-label="Affichage">
-    <a href="index.php?controleur=probleme&amp;methode=lister{{ suffixe }}"{% if vue == 'liste' %} class="active" aria-current="page"{% endif %}>
+    <a href="index.php?controleur=probleme&amp;methode=lister&amp;{{ requeteFiltres }}"{% if vue == 'liste' %} class="active" aria-current="page"{% endif %}>
         <span class="material-symbols-rounded{% if vue == 'liste' %} icone-pleine{% endif %}" aria-hidden="true">view_agenda</span>Liste
     </a>
-    <a href="index.php?controleur=probleme&amp;methode=carte{{ suffixe }}"{% if vue == 'carte' %} class="active" aria-current="page"{% endif %}>
+    <a href="index.php?controleur=probleme&amp;methode=carte&amp;{{ requeteFiltres }}"{% if vue == 'carte' %} class="active" aria-current="page"{% endif %}>
         <span class="material-symbols-rounded{% if vue == 'carte' %} icone-pleine{% endif %}" aria-hidden="true">map</span>Carte
     </a>
 </nav>

@@ -3,11 +3,11 @@
 {% block title %}{% if menu == 'idees' %}Boîte à idées{% else %}Signalements{% endif %} - {{ config.website.title }}{% endblock %}
 
 {% block content %}
-    {# Icône Material de chaque catégorie, comme dans la maquette #}
-    {% set icones = {'Voirie': 'road', 'Éclairage public': 'lightbulb', 'Propreté': 'delete', 'Espaces verts': 'park', 'Mobilier urbain': 'chair', 'Signalisation': 'traffic'} %}
-    {# Classe CSS et icône du badge selon l'état #}
+    {# Classe CSS et icône du badge selon l'état (les icônes des catégories viennent du contrôleur) #}
     {% set etats = {'signalé': ['etat-signale', 'fiber_manual_record'], 'en cours': ['etat-encours', 'autorenew'], 'résolu': ['etat-resolu', 'check_circle']} %}
 
+    <div class="mise-en-page-liste">
+    {% include 'filtres.html.twig' with {methode: 'lister'} %}
     <main class="panneau-liste d-flex flex-column gap-3">
         <div class="px-1">
             <h1 class="titre-liste">{% if menu == 'idees' %}Boîte à idées{% else %}Signalements{% endif %}</h1>
@@ -72,8 +72,14 @@
             </article>
         {% else %}
             <div class="carte-probleme text-center p-5">
-                <p class="titre-carte mb-1">{% if menu == 'idees' %}Aucune idée pour le moment{% else %}Aucun signalement pour le moment{% endif %}</p>
+                <p class="titre-carte mb-1">{% if menu == 'idees' %}Aucune idée ne correspond aux filtres{% else %}Aucun signalement ne correspond aux filtres{% endif %}</p>
+                <p class="m3-text-muted mb-0">Essayez d'élargir la période ou de cocher d'autres états ou catégories.</p>
             </div>
         {% endfor %}
     </main>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <script src="js/filtres.js"></script>
 {% endblock %}
