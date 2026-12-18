@@ -92,10 +92,11 @@ class ControllerProbleme extends Controller
     }
 
     /**
-     * @brief Affiche la carte des problèmes (signalements et idées).
+     * @brief Affiche la carte des signalements, ou celle des idées si type=idees.
      *
-     * @details Récupère les problèmes avec leurs coordonnées et leur adresse, puis
-     * les transforme en tableau simple (latitude, longitude, titre, type, état, adresse)
+     * @details Comme lister() : le paramètre GET type choisit les problèmes affichés
+     * (signalements par défaut, idées si type vaut 'idees'). Les problèmes sont
+     * transformés en tableau simple (latitude, longitude, titre, type, état, adresse)
      * pour que le JavaScript de la carte puisse placer un marqueur par problème.
      * Les objets ne sont pas envoyés tels quels : leurs attributs privés
      * ne passeraient pas dans json_encode.
@@ -104,8 +105,16 @@ class ControllerProbleme extends Controller
      */
     public function carte(): void
     {
+        $type = isset($_GET['type']) ? $_GET['type'] : null;
         $manager = new ProblemeDAO($this->getPdo());
-        $problemes = $manager->findAllWithDetail();
+
+        if ($type == 'idees') {
+            $problemes = $manager->findByTypeWithDetail(false);
+            $menu = 'idees';
+        } else {
+            $problemes = $manager->findByTypeWithDetail(true);
+            $menu = 'problemes';
+        }
 
         $points = [];
         foreach ($problemes as $probleme) {
@@ -126,7 +135,7 @@ class ControllerProbleme extends Controller
         $template = $this->getTwig()->load('carte.html.twig');
         echo $template->render(array(
             'points' => $points,
-            'menu' => 'problemes'
+            'menu' => $menu
         ));
     }
 
