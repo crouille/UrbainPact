@@ -32,12 +32,21 @@ class ControllerProbleme extends Controller
 
     public function lister()
     {
+        $type = isset($_GET['type']) ? $_GET['type'] : null;
         $manager = new ProblemeDAO($this->getPdo());
-        $problemes = $manager->findAllWithDetail();
+
+        if ($type == 'idees') {
+            $problemes = $manager->findByTypeWithDetail(false);
+            $menu = 'idees';
+        } else {
+            $problemes = $manager->findByTypeWithDetail(true);
+            $menu = 'problemes';
+        }
 
         $template = $this->getTwig()->load('problemes.html.twig');
         echo $template->render(array(
-            'problemes' => $problemes
+            'problemes' => $problemes,
+            'menu' => $menu
         ));
     }
 
