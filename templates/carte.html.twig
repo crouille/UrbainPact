@@ -9,13 +9,16 @@
 {% block content %}
     <main>
         <h1 class="visually-hidden">Carte des signalements et des idées</h1>
-        <div class="d-flex flex-wrap gap-3 px-3 py-2 small">
-            <span class="d-inline-flex align-items-center gap-2">
-                <span class="carte-legende-point carte-legende-point--signalement" aria-hidden="true"></span>Signalement
-            </span>
-            <span class="d-inline-flex align-items-center gap-2">
-                <span class="carte-legende-point carte-legende-point--idee" aria-hidden="true"></span>Idée
-            </span>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 px-3 py-2">
+            {% include 'bascule_affichage.html.twig' with {vue: 'carte'} %}
+            <div class="d-flex flex-wrap gap-3 small">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <span class="carte-legende-point carte-legende-point--signalement" aria-hidden="true"></span>Signalement
+                </span>
+                <span class="d-inline-flex align-items-center gap-2">
+                    <span class="carte-legende-point carte-legende-point--idee" aria-hidden="true"></span>Idée
+                </span>
+            </div>
         </div>
         <div
             id="carte"

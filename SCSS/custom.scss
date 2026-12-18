@@ -968,7 +968,7 @@ body {
 
 // ---------- Carte des problèmes ----------
 .carte-problemes {
-  height: calc(100vh - 110px);
+  height: calc(100vh - 130px);
   min-height: 420px;
 }
 
@@ -985,5 +985,39 @@ body {
 
   &--idee {
     background-color: #296A48;
+  }
+}
+
+// Bouton segmenté M3 : bascule entre la liste et la carte
+.bascule-m3 {
+  display: inline-flex;
+  border: 1px solid var(--m3-outline);
+  border-radius: 999px;
+  overflow: hidden;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 20px;
+    color: var(--m3-on-surface);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+
+    &+a {
+      border-left: 1px solid var(--m3-outline);
+    }
+
+    &:hover {
+      background-color: var(--m3-survol);
+      color: var(--m3-on-surface);
+    }
+
+    &.active {
+      background-color: var(--m3-secondary-container);
+      color: var(--m3-on-secondary-container);
+    }
   }
 }
