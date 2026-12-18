@@ -82,6 +82,45 @@ class ControllerProbleme extends Controller
         ));
     }
 
+    /**
+     * @brief Affiche la carte des problèmes (signalements et idées).
+     *
+     * @details Récupère les problèmes avec leurs coordonnées et leur adresse, puis
+     * les transforme en tableau simple (latitude, longitude, titre, type, état, adresse)
+     * pour que le JavaScript de la carte puisse placer un marqueur par problème.
+     * Les objets ne sont pas envoyés tels quels : leurs attributs privés
+     * ne passeraient pas dans json_encode.
+     *
+     * @throws \Exception Si une erreur survient lors du chargement du template Twig.
+     */
+    public function carte(): void
+    {
+        $manager = new ProblemeDAO($this->getPdo());
+        $problemes = $manager->findAllWithDetail();
+
+        $points = [];
+        foreach ($problemes as $probleme) {
+            $coordonnees = $probleme->getCoordonnees();
+            $adresse = $probleme->getAdresse();
+
+            $points[] = [
+                'id' => $probleme->getIdProbleme(),
+                'latitude' => $coordonnees->getLatitude(),
+                'longitude' => $coordonnees->getLongitude(),
+                'titre' => $probleme->getTitre(),
+                'signalement' => $probleme->getType(),
+                'etat' => $probleme->getEtat(),
+                'adresse' => $adresse === null ? null : trim($adresse->getNumeroRue() . ' ' . $adresse->getLibelleRue() . ', ' . $adresse->getCodePostal() . ' ' . $adresse->getVille())
+            ];
+        }
+
+        $template = $this->getTwig()->load('carte.html.twig');
+        echo $template->render(array(
+            'points' => $points,
+            'menu' => 'carte'
+        ));
+    }
+
     public function backoffice(): void
     {
         $this->verifierAccesBackoffice();
