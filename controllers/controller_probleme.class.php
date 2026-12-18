@@ -37,7 +37,8 @@ class ControllerProbleme extends Controller
 
         $template = $this->getTwig()->load('problemes.html.twig');
         echo $template->render(array(
-            'problemes' => $problemes
+            'problemes' => $problemes,
+            'menu' => 'problemes'
         ));
     }
 
@@ -117,7 +118,7 @@ class ControllerProbleme extends Controller
         $template = $this->getTwig()->load('carte.html.twig');
         echo $template->render(array(
             'points' => $points,
-            'menu' => 'carte'
+            'menu' => 'problemes'
         ));
     }
 
