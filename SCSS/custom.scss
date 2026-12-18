@@ -1,3 +1,6 @@
+// =====================================================================
+// CONFIGURATION BOOTSTRAP (variables Sass + imports)
+// =====================================================================
 @import "../node_modules/bootstrap/scss/functions";
 
 $primary: #296A48;
@@ -26,6 +29,9 @@ $card-border-radius: 1.5rem;
 @import "../node_modules/bootstrap/scss/root";
 @import "../node_modules/bootstrap/scss/bootstrap";
 
+// =====================================================================
+// COULEURS M3 (thème clair)
+// =====================================================================
 :root {
   --m3-primary: #296A48;
   --m3-on-primary: #FFFFFF;
@@ -62,6 +68,9 @@ $card-border-radius: 1.5rem;
   --bs-card-bg: var(--m3-surface-carte);
 }
 
+// =====================================================================
+// COMMUN À TOUTES LES PAGES (en-tête, icônes, navigation)
+// =====================================================================
 body {
   transition: background-color 200ms ease, color 200ms ease;
 }
@@ -119,6 +128,9 @@ body {
   .nav-pill-m3 { padding: 0 16px; }
 }
 
+// =====================================================================
+// BOUTONS
+// =====================================================================
 .btn-tonal-tertiaire {
   display: inline-flex;
   align-items: center;
@@ -172,6 +184,9 @@ body {
   &:hover { background-color: #E4EAE3; color: #171D19; }
 }
 
+// =====================================================================
+// PAGE D'ACCUEIL
+// =====================================================================
 .m3-brand-title {
   color: var(--m3-primary);
   font-size: clamp(2.5rem, 5vw, 3.75rem);
@@ -255,6 +270,9 @@ body {
   border-radius: 2.5rem;
 }
 
+// =====================================================================
+// PIED DE PAGE (toutes les pages)
+// =====================================================================
 .m3-footer {
   background-color: var(--m3-surface-container-low);
   border-top: 1px solid var(--m3-outline-variant);
@@ -274,7 +292,9 @@ body {
   &:hover { color: var(--m3-primary); text-decoration: underline; }
 }
 
-// ---------- Pages de compte (connexion) ----------
+// =====================================================================
+// PAGE DE CONNEXION (et styles communs aux pages de compte)
+// =====================================================================
 :root {
   --m3-error: #BA1A1A;
   --m3-error-container: #FFDAD6;
@@ -358,7 +378,9 @@ body {
 
 .btn-connexion { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 
-// ---------- Page d'inscription ----------
+// =====================================================================
+// PAGE D'INSCRIPTION
+// =====================================================================
 // Titre de chaque groupe de champs. Le float: left de Bootstrap est gardé :
 // il laisse la légende dans la boîte blanche au lieu de la poser sur la bordure
 .titre-fieldset {
@@ -414,6 +436,9 @@ body {
 
 .bandeau-erreur ul { margin: 4px 0 0; padding-left: 20px; }
 
+// =====================================================================
+// BACK OFFICE
+// =====================================================================
 @mixin bo-icone($icone, $taille: 20px, $plein: 0) {
   content: $icone;
   font-family: 'Material Symbols Rounded';
@@ -791,4 +816,149 @@ body {
 
   &::before { @include bo-icone('chevron_right', 20px, 0); }
   &:hover { background-color: #E4EAE3; color: #171D19; }
+}
+
+
+
+
+
+
+
+
+
+
+// =====================================================================
+// PAGES SIGNALEMENTS ET BOÎTE À IDÉES
+// =====================================================================
+// Grand panneau gris arrondi qui contient le titre et les cartes
+.panneau-liste {
+  max-width: 960px;
+  margin: 0 auto 24px;
+  padding: 24px;
+  border-radius: 28px;
+  background-color: var(--m3-surface-container-high);
+}
+
+.titre-liste {
+  margin: 0;
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+// Une carte blanche par signalement ou idée
+.carte-probleme {
+  padding: 20px;
+  border-radius: 28px;
+  background-color: var(--m3-surface-carte);
+}
+
+// Vignette de la photo (ou de la vidéo) à gauche de la carte
+.media-probleme {
+  flex: 0 0 128px;
+  min-height: 112px;
+  max-height: 160px;
+  border-radius: 16px;
+  object-fit: cover;
+  background-color: var(--m3-surface-container-high);
+  color: var(--m3-on-surface-variant);
+
+  .material-symbols-rounded { font-size: 32px; }
+}
+
+// Le texte prend toute la place restante
+.corps-probleme {
+  flex: 999 1 280px;
+  min-width: 0;
+}
+
+.categorie-probleme {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--m3-on-surface-variant);
+
+  .material-symbols-rounded { font-size: 18px; color: var(--m3-primary); }
+}
+
+.titre-carte {
+  margin: 0;
+  font-family: $headings-font-family;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.infos-probleme {
+  font-size: 13px;
+  color: var(--m3-on-surface-variant);
+
+  .material-symbols-rounded { font-size: 16px; }
+}
+
+// Badge d'état : même forme, couleur selon l'état
+.badge-etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px 0 8px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-weight: 500;
+
+  .material-symbols-rounded { font-size: 18px; }
+}
+
+.etat-signale { background-color: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
+.etat-signale .material-symbols-rounded { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+.etat-encours { background-color: var(--m3-badge-encours-bg); color: var(--m3-badge-encours-fg); }
+.etat-resolu { background-color: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+
+// Compteurs de votes (affichage seulement, le vote n'est pas encore codé)
+.vote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  background-color: var(--m3-surface-container);
+  color: var(--m3-on-surface-variant);
+  font-weight: 500;
+  font-size: 13px;
+
+  .material-symbols-rounded { font-size: 20px; }
+}
+
+.vote-pour { border-radius: 18px 8px 8px 18px; }
+.vote-contre { border-radius: 8px 18px 18px 8px; }
+
+// ---------- Thème sombre ----------
+// Activé quand <html> porte data-bs-theme="dark" (le bouton JS viendra plus tard).
+// Mêmes noms de variables que le thème clair : seules les valeurs changent.
+[data-bs-theme="dark"] {
+  --m3-primary: #92D5AB;
+  --m3-on-primary: #003920;
+  --m3-primary-container: #075232;
+  --m3-on-primary-container: #ADF2C6;
+  --m3-secondary-container: #374B3E;
+  --m3-on-secondary-container: #D1E8D6;
+  --m3-tertiary-container: #224C58;
+  --m3-on-tertiary-container: #BFE9F8;
+  --m3-surface: #0F1511;
+  --m3-on-surface: #DFE4DD;
+  --m3-on-surface-variant: #C0C9C0;
+  --m3-outline: #8A938B;
+  --m3-outline-variant: #404942;
+  --m3-surface-container-low: #171D19;
+  --m3-surface-container: #1B211D;
+  --m3-surface-container-high: #1B211D;
+  --m3-surface-carte: #262B27;
+  --m3-cta-bg: #92D5AB;
+  --m3-cta-fg: #003920;
+  --m3-badge-encours-bg: #5F4100;
+  --m3-badge-encours-fg: #FFDEAC;
+  --m3-survol: rgba(223, 228, 221, 0.08);
 }
