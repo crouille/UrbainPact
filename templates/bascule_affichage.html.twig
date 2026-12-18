@@ -1,9 +1,9 @@
-{# Bascule entre la liste et la carte des problèmes. Variable attendue : vue ('liste' ou 'carte') #}
-<nav class="bascule-m3" aria-label="Mode d'affichage">
+{# Onglets Liste / Carte de la maquette. Variable attendue : vue ('liste' ou 'carte') #}
+<nav class="onglets-m3" aria-label="Affichage">
     <a href="index.php?controleur=probleme&amp;methode=lister"{% if vue == 'liste' %} class="active" aria-current="page"{% endif %}>
-        <span class="material-symbols-rounded" aria-hidden="true">{{ vue == 'liste' ? 'check' : 'list' }}</span>Liste
+        <span class="material-symbols-rounded{% if vue == 'liste' %} icone-pleine{% endif %}" aria-hidden="true">view_agenda</span>Liste
     </a>
     <a href="index.php?controleur=probleme&amp;methode=carte"{% if vue == 'carte' %} class="active" aria-current="page"{% endif %}>
-        <span class="material-symbols-rounded" aria-hidden="true">{{ vue == 'carte' ? 'check' : 'map' }}</span>Carte
+        <span class="material-symbols-rounded{% if vue == 'carte' %} icone-pleine{% endif %}" aria-hidden="true">map</span>Carte
     </a>
 </nav>

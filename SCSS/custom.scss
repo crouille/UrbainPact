@@ -1106,7 +1106,7 @@ body {
 // CARTE DES PROBLÈMES ET BASCULE LISTE / CARTE
 // =====================================================================
 .carte-problemes {
-  height: calc(100vh - 130px);
+  height: calc(100vh - 170px);
   min-height: 420px;
 }
 
@@ -1126,27 +1126,24 @@ body {
   }
 }
 
-// Bouton segmenté M3 : bascule entre la liste et la carte
-.bascule-m3 {
-  display: inline-flex;
-  border: 1px solid var(--m3-outline);
-  border-radius: 999px;
-  overflow: hidden;
+// Onglets M3 de la maquette : bascule entre la liste et la carte
+.onglets-m3 {
+  display: flex;
+  border-bottom: 1px solid var(--m3-outline-variant);
 
   a {
+    position: relative;
+    min-width: 128px;
+    height: 48px;
+    padding: 0 16px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    height: 40px;
-    padding: 0 20px;
-    color: var(--m3-on-surface);
+    color: var(--m3-on-surface-variant);
     text-decoration: none;
     font-weight: 500;
     font-size: 14px;
-
-    &+a {
-      border-left: 1px solid var(--m3-outline);
-    }
 
     &:hover {
       background-color: var(--m3-survol);
@@ -1154,8 +1151,19 @@ body {
     }
 
     &.active {
-      background-color: var(--m3-secondary-container);
-      color: var(--m3-on-secondary-container);
+      color: var(--m3-primary);
+
+      // Barre soulignée sous l'onglet actif
+      &::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: -1px;
+        height: 3px;
+        border-radius: 3px 3px 0 0;
+        background-color: var(--m3-primary);
+      }
     }
   }
 }
