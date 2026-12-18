@@ -310,6 +310,8 @@ class ControllerProbleme extends Controller
         }
 
         header('Location: index.php?controleur=probleme&methode=lister');
+    }
+    
     /**
      * @brief Affiche la carte des signalements, ou celle des idées si type=idees, filtrée.
      *
