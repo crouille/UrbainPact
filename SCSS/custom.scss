@@ -1105,25 +1105,10 @@ body {
 // =====================================================================
 // CARTE DES PROBLÈMES ET BASCULE LISTE / CARTE
 // =====================================================================
+// La carte prend la place des articles dans le panneau de la liste, avec le même arrondi
 .carte-problemes {
-  height: calc(100vh - 170px);
-  min-height: 420px;
-}
-
-.carte-legende-point {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 0 0 1px #C0C9C0;
-
-  &--signalement {
-    background-color: #224C58;
-  }
-
-  &--idee {
-    background-color: #296A48;
-  }
+  height: clamp(420px, 70vh, 640px);
+  border-radius: 28px;
 }
 
 // Onglets M3 de la maquette : bascule entre la liste et la carte
