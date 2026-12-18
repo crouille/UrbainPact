@@ -1,0 +1,121 @@
+{% extends 'base_template.html.twig' %}
+
+{% block title %}
+{% if type == 1  %}
+    Signaler un problème - UrbainPact
+{% else %}
+    Proposer une idée - UrbainPact
+{% endif %}
+{% endblock %}
+
+{% block content %}
+    <main>
+        {% if type == 1 %}
+            <h1>Signaler un problème</h1>
+        {% else %}
+            <h1>Proposer une idée</h1>
+        {% endif %}
+        
+        {% if erreurs is not empty %}
+            <div role="alert">
+                {% if type == 1 %}
+                    <p>Le problème n'a pas pu être créé :</p>
+                {% else %}
+                    <p>L'idée n'a pas pu être créée :</p>
+                {% endif %}
+                <ul>
+                    {% for erreur in erreurs %}
+                        <li>{{ erreur }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form action="index.php?controleur=probleme&methode=ajouterProbleme" method="post">
+            <input type="hidden" name="type" id="type" value="{{ type }}">
+            <fieldset>
+                {% if type == 1 %}
+                    <legend>Le problème</legend>
+                {% else %}
+                    <legend>Votre idée</legend>
+                {% endif %}
+
+
+                <label for="titre">Titre* :</label>
+                <input type="text" name="titre" id="titre" value="{{ saisie.titre|default('') }}"
+                    required maxlength="100" placeholder="Exemple : Nid de poule génant">
+                <br>
+                <label for="description">Description* :</label>
+                <input type="text" name="description" id="description" value="{{ saisie.description|default('') }}"
+                    required maxlength="1000" placeholder="Depuis quand, gêne ou danger, repère pour le trouver">
+                <br>
+            </fieldset>
+            <fieldset>
+                <legend>Catégories</legend>
+                <label><input type="checkbox" name="categories[]" value="Voirie"> Voirie</label><br>
+                <label><input type="checkbox" name="categories[]" value="Éclairage public"> Éclairage public</label><br>
+                <label><input type="checkbox" name="categories[]" value="Propreté"> Propreté</label><br>
+                <label><input type="checkbox" name="categories[]" value="Espaces verts"> Espaces verts</label><br>
+                <label><input type="checkbox" name="categories[]" value="Mobilier urbain"> Mobilier urbain</label><br>
+                <label><input type="checkbox" name="categories[]" value="Signalisation"> Signalisation</label><br>
+            </fieldset>
+            <fieldset>
+                <legend>Lieu</legend>
+
+                {% if type == 0 %}
+                    <label>Mon idée concerne un endroit précis <input type="checkbox" id="lieu" role="switch"></label>
+                {% endif %}
+                
+
+                {% if type == 0 %}
+                <div id="options-lieu" hidden>
+                {% endif %}
+                    <p>Coordonnées :</p>
+                    <label for="latitude">Latitude :</label>
+                    <input type="number" name="latitude" id="latitude" value="{{ saisie.latitude|default('') }}"
+                        required step="0.0001" min="0">
+                    <br>
+                    <label for="longitude">Longitude :</label>
+                    <input type="number" name="longitude" id="longitude" value="{{ saisie.longitude|default('') }}"
+                        required step="0.0001" min="0">
+                    <br><br>
+                    
+                    <p>Adresse :</p>
+                    <label for="numeroRue">Numéro :</label>
+                    <input type="text" name="numeroRue" id="numeroRue" value="{{ saisie.numeroRue|default('') }}"
+                        inputmode="numeric" pattern="[1-9]\d{0,4}" title="Un nombre de 1 à 99999 (facultatif)">
+                    <br>
+                    <label for="libelleRue">Rue :</label>
+                    <input type="text" name="libelleRue" id="libelleRue" value="{{ saisie.libelleRue|default('') }}"
+                        required maxlength="100" placeholder="Rue de la République">
+                    <br>
+                    <label for="complementAdresse">Complément (facultatif) :</label>
+                    <input type="text" name="complementAdresse" id="complementAdresse" value="{{ saisie.complementAdresse|default('') }}"
+                        maxlength="100" placeholder="Bâtiment, étage...">
+                    <br>
+                    <label for="codePostal">Code postal :</label>
+                    <input type="text" name="codePostal" id="codePostal" value="{{ saisie.codePostal|default('') }}"
+                        required inputmode="numeric" pattern="\d{5}" title="5 chiffres, par exemple 69001" autocomplete="postal-code">
+                    <br>
+                    <label for="ville">Ville :</label>
+                    <input type="text" name="ville" id="ville" value="{{ saisie.ville|default('') }}"
+                        required maxlength="100" autocomplete="address-level2">
+                {% if type == 0 %}
+                </div>
+                {% endif %}
+            </fieldset>
+
+            <input type="submit" value="Publier le signalement">
+        </form>
+        {% if type == 0 %}
+        <script>
+            const btnLieu = document.getElementById('lieu');
+            const optionsLieu = document.getElementById('options-lieu');
+
+            btnLieu.addEventListener('change', () => {
+                optionsLieu.hidden = !btnLieu.checked;
+            });
+        </script>
+        {% endif %}    
+    </main>
+{% endblock %}

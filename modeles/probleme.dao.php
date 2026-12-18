@@ -166,4 +166,84 @@ class ProblemeDAO
         }
         return $problemes;
     }
+
+    public function enregistrerProbleme(?Probleme $probleme): void
+    {
+        $prefixe = Config::get('database')['prefixe'];
+        $coordonnees = $probleme->getCoordonnees();
+        $adresse = $probleme->getAdresse();
+        $categories = $probleme->getCategories();
+
+        try {
+            $this->pdo->beginTransaction();
+            
+            $sql = "INSERT INTO " . $prefixe . "adresse (numeroRue, libelleRue, complementAdresse, codePostal, ville)
+                VALUES (:numeroRue, :libelleRue, :complementAdresse, :codePostal, :ville)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':numeroRue' => $adresse->getNumeroRue(),
+                ':libelleRue' => $adresse->getLibelleRue(),
+                ':complementAdresse' => $adresse->getComplementAdresse(),
+                ':codePostal' => $adresse->getCodePostal(),
+                ':ville' => $adresse->getVille()
+            ]);
+            $idAdresse = (int) $this->pdo->lastInsertId();
+
+
+            $sql="INSERT INTO " . $prefixe . "coordonnees (latitude, longitude, idAdresse)
+                VALUES (:latitude, :longitude, :idAdresse)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':latitude' => $coordonnees->getLatitude(),
+                ':longitude' => $coordonnees->getLongitude(),
+                ':idAdresse' => $idAdresse
+            ]);
+            $idCoordonnees = (int) $this->pdo->lastInsertId();
+
+            $sql="INSERT INTO " . $prefixe . "probleme (type, titre, dateHeure, etat, description, idCoordonnees)
+                VALUES (:type, :titre, :dateHeure, :etat, :description, :idCoordonnees)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            $pdoStatement->execute([
+                ':type' => $probleme->getType(),
+                ':titre' => $probleme->getTitre(),
+                ':dateHeure' => $probleme->getDateHeure()->format('Y-m-d H:i:s'),
+                ':etat' => $probleme->getEtat(),
+                ':description' => $probleme->getDescription(),
+                ':idCoordonnees' => $idCoordonnees
+            ]);
+            $idProbleme = (int) $this->pdo->lastInsertId();
+            
+            $idCategories = [];
+            $sql="SELECT idcategorie FROM " . $prefixe ."categorie WHERE libelle = :libelle";
+            $pdoStatement = $this->pdo->prepare($sql);
+            foreach($categories as $categorie){
+                $pdoStatement->execute([':libelle' => $categorie->getLibelle()]);
+                $idCategorie = $pdoStatement->fetchColumn();
+                if($idCategorie !== false){
+                    $idCategories[] = (int) $idCategorie;
+                }
+            }
+            
+            var_dump($idCategories);
+
+            $sql="INSERT INTO " . $prefixe . "rattacher (idProbleme, idCategorie)
+                  VALUES (:idprobleme, :idcategorie)";
+            $pdoStatement = $this->pdo->prepare($sql);
+            for($i = 0; $i < count($idCategories); $i++){
+                $pdoStatement->execute([
+                    ':idprobleme' => $idProbleme,
+                    ':idcategorie' => $idCategories[$i]
+                ]);
+            }
+
+            $this->pdo->commit();
+
+            $adresse->setIdAdresse($idAdresse);
+            $coordonnees->setIdCoordonnees($idCoordonnees);
+            $probleme->setIdProbleme($idProbleme);
+        } catch(PDOException $e){
+            $this->pdo->rollBack();
+            throw $e;
+        }
+    }
 }
