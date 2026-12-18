@@ -24,7 +24,7 @@
         <a href="index.php?controleur=probleme&amp;methode=lister" class="nav-pill-m3{% if menu == 'problemes' %} active{% endif %}"{% if menu == 'problemes' %} aria-current="page"{% endif %}>
             <span class="material-symbols-rounded" aria-hidden="true">campaign</span>Signalements
         </a>
-        <a href="index.php?controleur=probleme&amp;methode=lister" class="nav-pill-m3{% if menu == 'idees' %} active{% endif %}"{% if menu == 'idees' %} aria-current="page"{% endif %}>
+        <a href="index.php?controleur=probleme&amp;methode=lister&amp;type=idees" class="nav-pill-m3{% if menu == 'idees' %} active{% endif %}"{% if menu == 'idees' %} aria-current="page"{% endif %}>
             <span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>Boîte à idées
         </a>
         {% if utilisateurConnecte %}
@@ -77,7 +77,7 @@
                 <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
                     <li><a class="m3-footer-link" href="index.php">Accueil</a></li>
                     <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Signalements</a></li>
-                    <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister">Boîte à idées</a></li>
+                    <li><a class="m3-footer-link" href="index.php?controleur=probleme&amp;methode=lister&amp;type=idees">Boîte à idées</a></li>
                     <li><a class="m3-footer-link" href="index.php?controleur=utilisateur&amp;methode=afficherConnexion">Connexion</a></li>
                 </ul>
             </div>

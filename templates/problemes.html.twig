@@ -1,10 +1,10 @@
 {% extends 'base_template.html.twig' %}
 
-{% block title %}Problèmes{% endblock %}
+{% block title %}{% if menu == 'idees' %}Boîte à idées{% else %}Signalements{% endif %} - {{ config.website.title }}{% endblock %}
 
 {% block content %}
     <main>
-        <h1>Problèmes</h1>
+        <h1>{% if menu == 'idees' %}Boîte à idées{% else %}Signalements{% endif %}</h1>
         {% for probleme in problemes %}
             <div>
                 <h2>{{ probleme.titre }}</h2>
