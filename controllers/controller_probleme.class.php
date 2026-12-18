@@ -69,20 +69,20 @@ class ControllerProbleme extends Controller
         $problemes = $manager->findByTypeWithDetail(!$idees);
         $filtres = $this->lireFiltres();
 
-        // Toutes les catégories du type, même celles que les filtres vident (nombre 0)
+        // Toutes les catégories de la base, même celles sans problème (nombre 0)
         $categories = [];
-        foreach ($problemes as $probleme) {
-            foreach ($probleme->getCategories() ?? [] as $categorie) {
-                $categories[$categorie->getLibelle()] = 0;
-            }
+        $categorieDao = new CategorieDao($this->getPdo());
+        foreach ($categorieDao->findAll() as $categorie) {
+            $categories[$categorie->getLibelle()] = 0;
         }
-        ksort($categories);
         $filtres['categories'] = array_values(array_intersect($filtres['categories'], array_keys($categories)));
 
         $parEtatEtPeriode = $this->filtrerProblemes($problemes, $filtres['etats'], $filtres['periode'], []);
         foreach ($parEtatEtPeriode as $probleme) {
             foreach ($probleme->getCategories() ?? [] as $categorie) {
-                $categories[$categorie->getLibelle()]++;
+                if (isset($categories[$categorie->getLibelle()])) {
+                    $categories[$categorie->getLibelle()]++;
+                }
             }
         }
 

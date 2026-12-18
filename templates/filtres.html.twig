@@ -31,7 +31,7 @@
             <legend class="legende-filtre">Catégories</legend>
             <div class="d-flex flex-column gap-1">
                 {% for libelle, nombre in categories %}
-                    <label class="ligne-categorie">
+                    <label class="ligne-categorie{% if nombre == 0 %} ligne-categorie--vide{% endif %}">
                         <input type="checkbox" name="categorie[]" value="{{ libelle }}"{% if libelle in filtres.categories %} checked{% endif %}>
                         <span class="material-symbols-rounded" aria-hidden="true">{{ icones[libelle]|default('label') }}</span>
                         <span class="flex-grow-1">{{ libelle }}</span>
@@ -46,7 +46,9 @@
         <hr class="separateur-filtres">
 
         <div>
-            <label for="filtre-periode" class="legende-filtre d-block">Période</label>
+            <label for="filtre-periode" class="legende-filtre d-flex justify-content-between">
+                <span>Période</span><span class="valeur-periode">{{ periodes[filtres.periode] }}</span>
+            </label>
             <select id="filtre-periode" name="periode" class="form-select">
                 {% for mois, libelle in periodes %}
                     <option value="{{ mois }}"{% if mois == filtres.periode %} selected{% endif %}>{{ libelle }}</option>

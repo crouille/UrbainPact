@@ -1113,19 +1113,35 @@ body {
   padding: 0 14px;
   border-radius: 999px;
   color: var(--m3-on-surface);
+  font-size: 14px;
   cursor: pointer;
 
+  // Case dessinée comme dans la maquette (bordure de 2px, coche blanche sur fond vert)
   input {
+    appearance: none;
     flex: none;
     width: 18px;
     height: 18px;
     margin: 0;
-    accent-color: var(--m3-primary);
+    border: 2px solid var(--m3-on-surface-variant);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--m3-primary);
+      background: var(--m3-primary) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e") center / 100% no-repeat;
+    }
+
+    &:focus-visible { outline: 3px solid var(--m3-primary); outline-offset: 2px; }
   }
 
   .material-symbols-rounded { color: var(--m3-primary); }
 
   &:hover { background-color: var(--m3-survol); }
+
+  // Catégorie sans problème avec les filtres actuels : libellé grisé
+  &--vide { color: var(--m3-outline); }
 
   &:has(input:checked) {
     background-color: var(--m3-secondary-container);
@@ -1136,6 +1152,12 @@ body {
       font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
     }
   }
+}
+
+.valeur-periode {
+  font-family: $font-family-sans-serif;
+  font-weight: 600;
+  color: var(--m3-primary);
 }
 
 .nombre-categorie {
