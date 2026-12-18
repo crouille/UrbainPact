@@ -167,19 +167,16 @@ class ProblemeDAO
             ':idcoordonnees' => $idCoordonnees
         ]);
         $idProbleme = (int) $this->pdo->lastInsertId();
-
+        
         $idCategories = [];
         foreach($categories as $categorie){
-            $sql="INSERT INTO " . $prefixe . "categorie (libelle) VALUES (:libelle)";
+            $sql="SELECT idcategorie FROM " . $prefixe ."categorie WHERE libelle = :libelle";
             $pdoStatement = $this->pdo->prepare($sql);
-            $pdoStatement->execute([
-                ':libelle' => $categorie->getLibelle()
-            ]);
-            $idCategorie = (int) $this->pdo->lastInsertId();
-            $categorie->setIdCategorie($idCategorie);
+            $pdoStatement->execute([':libelle' => $categorie->getLibelle()]);
+            $idCategorie = $pdoStatement->fetchColumn();
             $idCategories[] = $idCategorie;
         }
-
+        
         for($i = 0; $i < count($idCategories); $i++){
             $sql="INSERT INTO " . $prefixe . "rattacher (idprobleme, idcategorie)
                   VALUES (:idprobleme, :idcategorie)";

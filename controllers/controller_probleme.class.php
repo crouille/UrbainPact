@@ -97,7 +97,7 @@ class ControllerProbleme extends Controller
     public function afficherFormulaireIdee(array $erreurs = [], array $saisie = []): void
     {
         $type = 0;
-        $template = $this->getTwig()->load('idee_formulaire.html.twig');
+        $template = $this->getTwig()->load('probleme_formulaire.html.twig');
         echo $template->render([
             'type' => $type,
             'erreurs' => $erreurs,

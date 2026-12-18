@@ -18,9 +18,10 @@
         {% endif %}
 
         <form action="index.php?controleur=probleme&methode=ajouterProbleme" method="post">
+            <input type="hidden" name="type" id="type" value="{{ type }}">
             <fieldset>
                 <legend>Le problème</legend>
-                
+
                 <label for="titre">Titre* :</label>
                 <input type="text" name="titre" id="titre" value="{{ saisie.titre|default('') }}"
                     required maxlength="100" placeholder="Exemple : Nid de poule génant">
